@@ -35,17 +35,6 @@ const features = [
   },
 ];
 
-const roadmap = [
-  { stage: "1", name: "Foundation", detail: "Next.js, TypeScript, Tailwind, Prisma schema, Docker, CI", state: "Done" },
-  { stage: "2", name: "Auth", detail: "Register, log in, log out, protected pages", state: "Done" },
-  { stage: "3", name: "Workspaces & roles", detail: "Create workspaces, invite members, permission checks", state: "Done" },
-  { stage: "4", name: "Projects & tasks", detail: "Full CRUD through the API and UI", state: "Done" },
-  { stage: "5", name: "Kanban", detail: "Drag-and-drop, saved order, search and filters", state: "Done" },
-  { stage: "6", name: "Dashboard", detail: "Statistics and charts from real data", state: "Done" },
-  { stage: "7", name: "Polish", detail: "Screenshots, complete README, deploy guide", state: "Done" },
-  { stage: "8", name: "Tests", detail: "Permission tests, task API tests, one end-to-end happy path", state: "Done" },
-];
-
 const stack = ["TypeScript", "Next.js", "Tailwind CSS", "PostgreSQL", "Prisma", "Docker", "Vitest", "GitHub Actions"];
 
 function BoardPreview() {
@@ -93,9 +82,6 @@ export default function Home() {
         <nav className="flex items-center gap-2 sm:gap-3" aria-label="Main">
           <a href="#features" className="hidden rounded-full px-4 py-2 text-sm font-medium text-zinc-600 transition hover:bg-white hover:text-zinc-950 sm:block dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white">
             Features
-          </a>
-          <a href="#roadmap" className="hidden rounded-full px-4 py-2 text-sm font-medium text-zinc-600 transition hover:bg-white hover:text-zinc-950 sm:block dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white">
-            Roadmap
           </a>
           <Link
             href="/login"
@@ -150,37 +136,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </section>
-
-        <section id="roadmap" className="scroll-mt-8 py-12">
-          <h2 className="text-3xl font-bold tracking-tight">Build roadmap</h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-400">
-            TaskFlow was built in public, one verified stage at a time.
-            All eight roadmap stages are complete and the MVP is ready to
-            self-host.
-          </p>
-          <ol className="mt-8 space-y-3">
-            {roadmap.map((item) => (
-              <li key={item.stage} className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-3xl border border-zinc-200 bg-white px-6 py-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-sm font-bold text-white dark:bg-white dark:text-zinc-950">
-                  {item.stage}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-bold">{item.name}</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">{item.detail}</p>
-                </div>
-                <span
-                  className={
-                    item.state === "Done"
-                      ? "rounded-full bg-accent px-3.5 py-1.5 text-xs font-bold text-white"
-                      : "rounded-full bg-zinc-100 px-3.5 py-1.5 text-xs font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
-                  }
-                >
-                  {item.state}
-                </span>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section className="py-12">
