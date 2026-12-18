@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { isValidEmail, normalizeEmail } from "@/lib/auth";
+import { recordActivity } from "@/lib/notification-server";
 import { getCurrentUser } from "@/lib/session";
 import {
   canChangeMemberRole,
@@ -72,6 +73,12 @@ export async function createWorkspaceAction(
           members: { create: { userId: user.id, role: "OWNER" } },
         },
         select: { id: true },
+      });
+      await recordActivity(db, {
+        workspaceId: workspace.id,
+        actorId: user.id,
+        kind: "WORKSPACE_CREATED",
+        title: `Workspace created: ${trimmed}`,
       });
       await setActiveWorkspaceCookie(workspace.id);
       refreshWorkspacePages();
@@ -210,6 +217,13 @@ export async function inviteMemberAction(
   await db.workspaceMember.create({
     data: { workspaceId, userId: invitee.id, role },
   });
+  await recordActivity(db, {
+    workspaceId,
+    actorId: user.id,
+    kind: "MEMBER_JOINED",
+    title: `${invitee.name} joined the workspace`,
+    detail: `as ${roleLabel(role)}`,
+  });
   refreshWorkspacePages();
   return {
     message: `${invitee.name} joined as ${roleLabel(role)}.`,
@@ -256,6 +270,12 @@ export async function changeMemberRoleAction(
     where: { workspaceId_userId: { workspaceId, userId: targetUserId } },
     data: { role: newRole as "ADMIN" | "MEMBER" },
   });
+  await recordActivity(db, {
+    workspaceId,
+    actorId: user.id,
+    kind: "MEMBER_ROLE_CHANGED",
+    title: `${target.user.name} is now ${roleLabel(newRole as "ADMIN" | "MEMBER")}`,
+  });
   refreshWorkspacePages();
   return {
     message: `${target.user.name} is now ${roleLabel(newRole as "ADMIN" | "MEMBER")}.`,
@@ -293,6 +313,12 @@ export async function removeMemberAction(
   await db.workspaceMember.delete({
     where: { workspaceId_userId: { workspaceId, userId: targetUserId } },
   });
+  await recordActivity(db, {
+    workspaceId,
+    actorId: user.id,
+    kind: "MEMBER_REMOVED",
+    title: `${target.user.name} was removed from the workspace`,
+  });
   refreshWorkspacePages();
   return { message: `${target.user.name} was removed from this workspace.`, values: {} };
 }
@@ -320,6 +346,12 @@ export async function leaveWorkspaceAction(
 
   await db.workspaceMember.delete({
     where: { workspaceId_userId: { workspaceId, userId: user.id } },
+  });
+  await recordActivity(db, {
+    workspaceId,
+    actorId: user.id,
+    kind: "MEMBER_LEFT",
+    title: `${user.name} left the workspace`,
   });
   refreshWorkspacePages();
   redirect("/dashboard");

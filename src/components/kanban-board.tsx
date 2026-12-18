@@ -41,7 +41,7 @@ const priorityPillClass: Record<TaskPriority, string> = {
 };
 
 const inputClassName =
-  "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-950 transition outline-none placeholder:text-zinc-500 focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-600";
+  "w-full min-w-0 truncate rounded-2xl border border-zinc-300 bg-white px-3 py-2.5 text-sm sm:px-4 text-zinc-950 transition outline-none placeholder:text-zinc-500 focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-600";
 
 function initials(name: string): string {
   return name
@@ -227,21 +227,8 @@ export function KanbanBoard({
 
   return (
     <div>
-      <div className="grid gap-3 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm sm:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto_auto] dark:border-zinc-800 dark:bg-zinc-900">
-        <div>
-          <label htmlFor="board-search" className="mb-1.5 block text-sm font-semibold">
-            Search title
-          </label>
-          <input
-            id="board-search"
-            type="search"
-            placeholder="Search tasks…"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            className={inputClassName}
-          />
-        </div>
-        <div>
+      <div className="grid grid-cols-3 gap-2.5 rounded-[28px] border border-zinc-200 bg-white p-4 shadow-sm sm:gap-3 sm:p-5 xl:grid-cols-[auto_auto_auto_auto] dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="min-w-0">
           <label htmlFor="board-filter-priority" className="mb-1.5 block text-sm font-semibold">
             Priority
           </label>
@@ -259,7 +246,7 @@ export function KanbanBoard({
             ))}
           </select>
         </div>
-        <div>
+        <div className="min-w-0">
           <label htmlFor="board-filter-assignee" className="mb-1.5 block text-sm font-semibold">
             Assignee
           </label>
@@ -278,7 +265,7 @@ export function KanbanBoard({
             ))}
           </select>
         </div>
-        <div>
+        <div className="min-w-0">
           <label htmlFor="board-filter-label" className="mb-1.5 block text-sm font-semibold">
             Label
           </label>
@@ -296,14 +283,14 @@ export function KanbanBoard({
             ))}
           </select>
         </div>
-        <div className="flex items-end">
+        <div className="col-span-3 flex items-end xl:col-span-1">
           <button
             type="button"
             onClick={clearFilters}
             disabled={!filtering}
             className="rounded-full border border-zinc-300 px-4 py-2.5 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:hover:border-zinc-500"
           >
-            Clear
+            Clear filters
           </button>
         </div>
       </div>
@@ -324,7 +311,7 @@ export function KanbanBoard({
         </p>
       ) : null}
 
-      <div className="mt-6 grid items-start gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid items-start gap-4 sm:gap-5 lg:grid-cols-3">
         {TASK_STATUSES.map((status) => {
           const column = columns[status];
           const total = totalColumns[status].length;
@@ -351,7 +338,7 @@ export function KanbanBoard({
                     : column.filter((task) => task.id !== draggingId).length;
                 dropAt(status, index);
               }}
-              className={`rounded-3xl border bg-zinc-100/70 p-4 transition dark:bg-zinc-900/60 ${
+              className={`rounded-[28px] border bg-zinc-100/70 p-3.5 sm:p-4 transition dark:bg-zinc-900/60 ${
                 draggingId && dropSpot?.status === status
                   ? "border-accent"
                   : "border-zinc-200 dark:border-zinc-800"
@@ -402,7 +389,7 @@ export function KanbanBoard({
                             index: visibleIndex + (after ? 1 : 0),
                           });
                         }}
-                        className={`rounded-3xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 ${
+                        className={`rounded-[24px] border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 ${
                           draggingId === task.id ? "opacity-40" : ""
                         } ${movingId === task.id ? "opacity-60" : ""}`}
                       >

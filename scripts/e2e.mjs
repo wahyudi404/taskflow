@@ -164,7 +164,7 @@ const memberDashboard = await request(memberJar, "/dashboard");
 check("member sees the shared workspace",
   memberDashboard.body.includes(`E2E Team ${run}`));
 
-await submit(ownerJar, "/dashboard/projects", 'name="name"', {
+await submit(ownerJar, "/dashboard/projects", 'name="description"', {
   name: `E2E Project ${run}`,
   description: "Created by scripts/e2e.mjs",
 });
@@ -187,8 +187,9 @@ check("task created in the project", projectPage.body.includes(taskTitle));
 const boardPage = await request(ownerJar, `/dashboard/board?project=${projectId}`);
 check("board shows the task card", boardPage.body.includes(taskTitle));
 // The board payload is embedded as escaped JSON; the task id sits just
-// before its title in the same object.
-const titleIndex = boardPage.body.indexOf(taskTitle);
+// before its title field in the same object. Match the title FIELD so
+// the notification feed's "Task created: …" entry is not picked up.
+const titleIndex = boardPage.body.indexOf(`title\\":\\"${taskTitle}`);
 const beforeTitle = boardPage.body.slice(Math.max(0, titleIndex - 600), titleIndex);
 const taskId = [...beforeTitle.matchAll(/\\?"id\\?":\\?"([a-z0-9]{20,})\\?"/g)].at(-1)?.[1];
 check("board payload carries the task id", Boolean(taskId));
@@ -208,6 +209,7 @@ const move = await request(ownerJar, "/api/board/move", {
   }),
 });
 const moveResult = JSON.parse(move.body);
+if (!moveResult.ok) console.error("  board move response:", move.status, move.body.slice(0, 300));
 check("board move to Done succeeds and stamps completion",
   move.status === 200 && moveResult.ok === true && Boolean(moveResult.task?.completedAt));
 
@@ -224,7 +226,28 @@ const outsiderMove = await request(anonJar, "/api/board/move", {
 });
 check("anonymous board move is rejected", outsiderMove.status === 401);
 
+const projectsList = await request(ownerJar, "/dashboard/projects");
+check("projects page matches the app layout (tabs, New Project, View tasks, search)",
+  projectsList.body.includes("All + Archived") &&
+    projectsList.body.includes("+ New Project") &&
+    projectsList.body.includes("View tasks") &&
+    projectsList.body.includes('placeholder="Search tasks..."') &&
+    projectsList.body.includes("+ New Task") &&
+    !projectsList.body.includes(">Switch<"));
+
+const searchBoard = await request(
+  ownerJar,
+  `/dashboard/board?project=${projectId}&q=${encodeURIComponent(taskTitle)}`,
+);
+check("task search lands on the board with the query applied",
+  searchBoard.status === 200 &&
+    searchBoard.body.includes(taskTitle) &&
+    searchBoard.body.includes(`value="${taskTitle}"`));
+
 const dashboard = await request(ownerJar, "/dashboard");
+check("notification bell shows the unread dot from real activity",
+  dashboard.body.includes('data-testid="notification-dot"') &&
+    /Notifications, \d+ unread/.test(dashboard.body));
 check("dashboard counts the completed task",
   dashboard.body.includes("Total tasks") && dashboard.body.includes("100% of all tasks"));
 

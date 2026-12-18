@@ -23,6 +23,7 @@ import {
   type TaskPriority,
   type TaskStatus,
 } from "@/lib/projects";
+import { recordActivity } from "@/lib/notification-server";
 import { getCurrentUser } from "@/lib/session";
 import { getMembership } from "@/lib/workspace-server";
 
@@ -96,6 +97,13 @@ export async function createProjectAction(
         },
         select: { id: true },
       });
+      await recordActivity(db, {
+        workspaceId,
+        actorId: user.id,
+        projectId: project.id,
+        kind: "PROJECT_CREATED",
+        title: `Project created: ${trimmedName}`,
+      });
       refreshProjectPages(project.id);
       redirect(`/dashboard/projects/${project.id}`);
     } catch (error) {
@@ -151,6 +159,13 @@ export async function archiveProjectAction(
     where: { id: projectId },
     data: { status: "ARCHIVED" },
   });
+  await recordActivity(db, {
+    workspaceId: access.project.workspaceId,
+    actorId: user.id,
+    projectId,
+    kind: "PROJECT_ARCHIVED",
+    title: `Project archived: ${access.project.name}`,
+  });
   refreshProjectPages(projectId);
   return { message: "Project archived.", values: {} };
 }
@@ -167,6 +182,13 @@ export async function restoreProjectAction(
   await db.project.update({
     where: { id: projectId },
     data: { status: "ACTIVE" },
+  });
+  await recordActivity(db, {
+    workspaceId: access.project.workspaceId,
+    actorId: user.id,
+    projectId,
+    kind: "PROJECT_RESTORED",
+    title: `Project restored: ${access.project.name}`,
   });
   refreshProjectPages(projectId);
   return { message: "Project restored.", values: {} };
@@ -188,8 +210,15 @@ export async function deleteProjectAction(
     };
   }
 
-  // Cascades remove the project's tasks and their label links.
+  // Cascades remove the project's tasks and their label links. The
+  // activity row keeps its title snapshot; its project link nulls out.
   await db.project.delete({ where: { id: projectId } });
+  await recordActivity(db, {
+    workspaceId: access.project.workspaceId,
+    actorId: user.id,
+    kind: "PROJECT_DELETED",
+    title: `Project deleted: ${access.project.name}`,
+  });
   refreshProjectPages();
   redirect("/dashboard/projects");
 }
@@ -340,6 +369,17 @@ export async function createTaskAction(
       },
     },
   });
+  await recordActivity(db, {
+    workspaceId: access.project.workspaceId,
+    actorId: user.id,
+    projectId,
+    kind: input.status === "DONE" ? "TASK_COMPLETED" : "TASK_CREATED",
+    title:
+      input.status === "DONE"
+        ? `Task completed: ${input.title}`
+        : `Task created: ${input.title}`,
+    detail: access.project.name,
+  });
   refreshProjectPages(projectId);
   return { message: "Task added.", values: { title: "", description: "" } };
 }
@@ -355,6 +395,7 @@ export async function updateTaskAction(
     select: {
       id: true,
       projectId: true,
+      title: true,
       status: true,
       position: true,
       completedAt: true,
@@ -409,6 +450,26 @@ export async function updateTaskAction(
       data: input.labelIds.map((labelId) => ({ taskId: task.id, labelId })),
     }),
   ]);
+  if (input.status !== task.status) {
+    await recordActivity(db, {
+      workspaceId: access.project.workspaceId,
+      actorId: user.id,
+      projectId: task.projectId,
+      kind:
+        input.status === "DONE"
+          ? "TASK_COMPLETED"
+          : task.status === "DONE"
+            ? "TASK_REOPENED"
+            : "TASK_MOVED",
+      title:
+        input.status === "DONE"
+          ? `Task completed: ${input.title}`
+          : task.status === "DONE"
+            ? `Task reopened: ${input.title}`
+            : `Task moved: ${input.title}`,
+      detail: access.project.name,
+    });
+  }
   refreshProjectPages(task.projectId);
   return {
     message: "Task saved.",
@@ -429,7 +490,13 @@ export async function setTaskStatusAction(
   }
   const task = await db.task.findUnique({
     where: { id: taskId },
-    select: { id: true, projectId: true, status: true, completedAt: true },
+    select: {
+      id: true,
+      projectId: true,
+      title: true,
+      status: true,
+      completedAt: true,
+    },
   });
   if (!task) return { error: NOT_ACCESSIBLE, values: {} };
   const access = await getProjectAccess(user.id, task.projectId);
@@ -447,6 +514,19 @@ export async function setTaskStatusAction(
       completedAt: nextCompletedAt(task.status, status, task.completedAt),
     },
   });
+  if (status !== task.status) {
+    await recordActivity(db, {
+      workspaceId: access.project.workspaceId,
+      actorId: user.id,
+      projectId: task.projectId,
+      kind: status === "DONE" ? "TASK_COMPLETED" : "TASK_REOPENED",
+      title:
+        status === "DONE"
+          ? `Task completed: ${task.title}`
+          : `Task reopened: ${task.title}`,
+      detail: access.project.name,
+    });
+  }
   refreshProjectPages(task.projectId);
   return {
     message: status === "DONE" ? "Task marked done." : "Task reopened.",
@@ -462,13 +542,21 @@ export async function deleteTaskAction(
   const taskId = String(formData.get("taskId") ?? "");
   const task = await db.task.findUnique({
     where: { id: taskId },
-    select: { id: true, projectId: true },
+    select: { id: true, projectId: true, title: true },
   });
   if (!task) return { error: NOT_ACCESSIBLE, values: {} };
   const access = await getProjectAccess(user.id, task.projectId);
   if (!access) return { error: NOT_ACCESSIBLE, values: {} };
 
   await db.task.delete({ where: { id: task.id } });
+  await recordActivity(db, {
+    workspaceId: access.project.workspaceId,
+    actorId: user.id,
+    projectId: task.projectId,
+    kind: "TASK_DELETED",
+    title: `Task deleted: ${task.title}`,
+    detail: access.project.name,
+  });
   refreshProjectPages(task.projectId);
   return { message: "Task deleted.", values: {} };
 }

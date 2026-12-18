@@ -155,34 +155,65 @@ export function EditProjectForm({
   );
 }
 
-export function ArchiveProjectForm({ projectId }: { projectId: string }) {
+const roundIconButtonClassName =
+  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-zinc-300 bg-white transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-500";
+
+const archiveIcon = (
+  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5" /><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4" /></svg>
+);
+
+export function ArchiveProjectForm({
+  projectId,
+  iconOnly = false,
+}: {
+  projectId: string;
+  iconOnly?: boolean;
+}) {
   const [state, action, pending] = useActionState(
     archiveProjectAction,
     initialState,
   );
   return (
-    <form action={action} className="space-y-2">
+    <form action={action} className={iconOnly ? "" : "space-y-2"}>
       <input type="hidden" name="projectId" value={projectId} />
-      <button type="submit" disabled={pending} className={secondaryButtonClassName}>
-        {pending ? "Archiving…" : "Archive project"}
+      <button
+        type="submit"
+        disabled={pending}
+        aria-label={iconOnly ? "Archive project" : undefined}
+        title={iconOnly ? "Archive project" : undefined}
+        className={iconOnly ? roundIconButtonClassName : secondaryButtonClassName}
+      >
+        {iconOnly ? archiveIcon : pending ? "Archiving…" : "Archive project"}
       </button>
-      <Feedback error={state.error} message={state.message} />
+      {iconOnly ? null : <Feedback error={state.error} message={state.message} />}
     </form>
   );
 }
 
-export function RestoreProjectForm({ projectId }: { projectId: string }) {
+export function RestoreProjectForm({
+  projectId,
+  iconOnly = false,
+}: {
+  projectId: string;
+  iconOnly?: boolean;
+}) {
   const [state, action, pending] = useActionState(
     restoreProjectAction,
     initialState,
   );
   return (
-    <form action={action} className="space-y-2">
+    <form action={action} className={iconOnly ? "" : "space-y-2"}>
       <input type="hidden" name="projectId" value={projectId} />
-      <button type="submit" disabled={pending} className={secondaryButtonClassName}>
-        {pending ? "Restoring…" : "Restore"}
+      <button
+        type="submit"
+        disabled={pending}
+        aria-label={iconOnly ? "Restore project" : undefined}
+        title={iconOnly ? "Restore project" : undefined}
+        className={iconOnly ? roundIconButtonClassName : secondaryButtonClassName}
+      >
+        {iconOnly ? archiveIcon : pending ? "Restoring…" : "Restore"}
       </button>
-      <Feedback error={state.error} message={state.message} />
+      {iconOnly ? null : <Feedback error={state.error} message={state.message} />}
     </form>
   );
 }
@@ -190,9 +221,11 @@ export function RestoreProjectForm({ projectId }: { projectId: string }) {
 export function DeleteProjectForm({
   projectId,
   projectName,
+  iconOnly = false,
 }: {
   projectId: string;
   projectName: string;
+  iconOnly?: boolean;
 }) {
   const [state, action, pending] = useActionState(
     deleteProjectAction,
@@ -201,7 +234,7 @@ export function DeleteProjectForm({
   return (
     <form
       action={action}
-      className="space-y-2"
+      className={iconOnly ? "" : "space-y-2"}
       onSubmit={(event) => {
         if (
           !window.confirm(
@@ -213,10 +246,26 @@ export function DeleteProjectForm({
       }}
     >
       <input type="hidden" name="projectId" value={projectId} />
-      <button type="submit" disabled={pending} className={dangerButtonClassName}>
-        {pending ? "Deleting…" : "Delete project"}
+      <button
+        type="submit"
+        disabled={pending}
+        aria-label={iconOnly ? `Delete project ${projectName}` : undefined}
+        title={iconOnly ? "Delete project" : undefined}
+        className={
+          iconOnly
+            ? `${roundIconButtonClassName} text-red-600 dark:text-red-400`
+            : dangerButtonClassName
+        }
+      >
+        {iconOnly ? (
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M6.5 7l1 13h9l1-13M10 11v6M14 11v6" /></svg>
+        ) : pending ? (
+          "Deleting…"
+        ) : (
+          "Delete project"
+        )}
       </button>
-      <Feedback error={state.error} message={state.message} />
+      {iconOnly ? null : <Feedback error={state.error} message={state.message} />}
     </form>
   );
 }

@@ -4,6 +4,7 @@ import {
   type MoveTarget,
 } from "@/lib/board";
 import { db } from "@/lib/db";
+import { recordActivity } from "@/lib/notification-server";
 import { getProjectAccess } from "@/lib/project-server";
 import { isTaskStatus, nextCompletedAt } from "@/lib/projects";
 
@@ -62,6 +63,7 @@ export async function moveTask(
     select: {
       id: true,
       projectId: true,
+      title: true,
       status: true,
       completedAt: true,
     },
@@ -123,12 +125,35 @@ export async function moveTask(
       after?.position ?? null,
     );
 
+    const recordMove = async () => {
+      if (target.status === task.status) return;
+      await recordActivity(tx, {
+        workspaceId: access.project.workspaceId,
+        actorId: userId,
+        projectId: task.projectId,
+        kind:
+          target.status === "DONE"
+            ? "TASK_COMPLETED"
+            : task.status === "DONE"
+              ? "TASK_REOPENED"
+              : "TASK_MOVED",
+        title:
+          target.status === "DONE"
+            ? `Task completed: ${task.title}`
+            : task.status === "DONE"
+              ? `Task reopened: ${task.title}`
+              : `Task moved: ${task.title}`,
+        detail: access.project.name,
+      });
+    };
+
     if (position !== null) {
       const updated = await tx.task.update({
         where: { id: task.id },
         data: { status: target.status, position, completedAt },
         select: { id: true, status: true, position: true, completedAt: true },
       });
+      await recordMove();
       return {
         ok: true as const,
         task: {
@@ -166,6 +191,7 @@ export async function moveTask(
             : { position: positions[index] },
       });
     }
+    await recordMove();
     return {
       ok: true as const,
       task: {

@@ -18,6 +18,8 @@ const state = vi.hoisted(() => ({
   tasks: [] as Row[],
   labels: [] as Row[],
   sessions: [] as Row[],
+  activityEvents: [] as Row[],
+  notificationStates: [] as Row[],
   cookieJar: new Map<string, string>(),
 }));
 
@@ -228,6 +230,67 @@ vi.mock("@/lib/db", () => {
         });
       },
     },
+    activityEvent: {
+      create: async ({ data }: { data: Record<string, unknown> }) => {
+        const event = {
+          id: `event-${state.activityEvents.length + 1}`,
+          createdAt: new Date(),
+          ...data,
+        };
+        state.activityEvents.push(event as Row);
+        return event;
+      },
+      findMany: async ({
+        where,
+      }: {
+        where: { workspaceId: string };
+      }) =>
+        state.activityEvents
+          .filter((e) => e.workspaceId === where.workspaceId)
+          .sort(
+            (a, b) =>
+              (b.createdAt as Date).getTime() - (a.createdAt as Date).getTime(),
+          )
+          .map((e) => ({
+            ...e,
+            actor: e.actorId ? { name: userOf(e.actorId)?.name } : null,
+          })),
+    },
+    notificationState: {
+      findUnique: async ({
+        where,
+      }: {
+        where: { userId_workspaceId: { userId: string; workspaceId: string } };
+      }) => {
+        const { userId, workspaceId } = where.userId_workspaceId;
+        return (
+          state.notificationStates.find(
+            (n) => n.userId === userId && n.workspaceId === workspaceId,
+          ) ?? null
+        );
+      },
+      upsert: async ({
+        where,
+        create,
+        update,
+      }: {
+        where: { userId_workspaceId: { userId: string; workspaceId: string } };
+        create: Record<string, unknown>;
+        update: Record<string, unknown>;
+      }) => {
+        const { userId, workspaceId } = where.userId_workspaceId;
+        const existing = state.notificationStates.find(
+          (n) => n.userId === userId && n.workspaceId === workspaceId,
+        );
+        if (existing) {
+          Object.assign(existing, update);
+          return existing;
+        }
+        const row = { id: `${userId}:${workspaceId}`, ...create };
+        state.notificationStates.push(row as Row);
+        return row;
+      },
+    },
     $transaction: async (
       fn: (tx: Record<string, never>) => Promise<unknown>,
     ) => fn(db as unknown as Record<string, never>),
@@ -251,6 +314,7 @@ vi.mock("next/headers", () => ({
 import { hashSessionToken } from "@/lib/auth";
 import { moveTask } from "@/lib/board-server";
 import { getWorkspaceDashboard } from "@/lib/dashboard-server";
+import { getWorkspaceNotifications } from "@/lib/notification-server";
 import {
   getProjectAccess,
   listLabels,
@@ -373,6 +437,29 @@ function seed() {
     { id: "label-1", workspaceId: "ws-alpha", name: "Bug", color: "red" },
   ];
   state.sessions = [];
+  state.activityEvents = [
+    {
+      id: "event-alpha",
+      workspaceId: "ws-alpha",
+      actorId: "bob",
+      projectId: "proj-alpha",
+      kind: "TASK_CREATED",
+      title: "Task created: Write spec",
+      detail: "Launch",
+      createdAt: now,
+    },
+    {
+      id: "event-beta",
+      workspaceId: "ws-beta",
+      actorId: "carol",
+      projectId: "proj-beta",
+      kind: "TASK_CREATED",
+      title: "Task created: Beta task",
+      detail: "Secret",
+      createdAt: now,
+    },
+  ];
+  state.notificationStates = [];
   state.cookieJar.clear();
 }
 
@@ -517,6 +604,54 @@ describe("Kanban move permission gate", () => {
       ]);
       expect(result.task.position).toBe(2048);
     }
+  });
+});
+
+describe("notification permission gate", () => {
+  it("gives a non-member null, never the feed", async () => {
+    await expect(
+      getWorkspaceNotifications("carol", "ws-alpha"),
+    ).resolves.toBeNull();
+  });
+
+  it("scopes the feed to the member's own workspace and counts unread", async () => {
+    const feed = await getWorkspaceNotifications("alice", "ws-alpha");
+    expect(feed?.events.map((e) => e.id)).toEqual(["event-alpha"]);
+    expect(feed?.unread).toBe(1);
+    expect(feed?.events[0].actorName).toBe("Bob");
+  });
+
+  it("clears unread once the read marker passes the newest event", async () => {
+    state.notificationStates = [
+      {
+        id: "alice:ws-alpha",
+        userId: "alice",
+        workspaceId: "ws-alpha",
+        lastReadAt: new Date(now.getTime() + 1000),
+      },
+    ];
+    const feed = await getWorkspaceNotifications("alice", "ws-alpha");
+    expect(feed?.unread).toBe(0);
+  });
+
+  it("records a real event when a card moves to Done", async () => {
+    const result = await moveTask("bob", {
+      taskId: "task-1",
+      projectId: "proj-alpha",
+      status: "DONE",
+      beforeTaskId: null,
+      afterTaskId: null,
+    });
+    expect(result.ok).toBe(true);
+    const recorded = state.activityEvents.filter(
+      (e) => e.kind === "TASK_COMPLETED",
+    );
+    expect(recorded).toHaveLength(1);
+    expect(recorded[0]).toMatchObject({
+      workspaceId: "ws-alpha",
+      actorId: "bob",
+      title: "Task completed: Write spec",
+    });
   });
 });
 

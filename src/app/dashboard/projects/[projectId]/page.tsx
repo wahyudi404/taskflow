@@ -82,7 +82,7 @@ function TaskCard({
 }) {
   const overdue = isTaskOverdue(task);
   return (
-    <article className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <article className="rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h3
           className={`min-w-0 text-lg font-bold break-words ${
@@ -248,42 +248,50 @@ export default async function ProjectDetailPage({
   const archived = project.status === "ARCHIVED";
 
   return (
-    <AppShell user={user} workspaces={workspaces} active={active} section="projects">
-      <Link
-        href="/dashboard/projects"
-        className="text-sm font-semibold text-accent hover:underline dark:text-blue-400"
-      >
-        ← All projects
-      </Link>
-      <Link
-        href={`/dashboard/board?project=${project.id}`}
-        className="ml-4 text-sm font-semibold text-accent hover:underline dark:text-blue-400"
-      >
-        Open board →
-      </Link>
-      <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
-        <h1 className="min-w-0 text-3xl font-bold tracking-tight break-words sm:text-4xl">
+    <AppShell
+      user={user}
+      workspaces={workspaces}
+      active={active}
+      section="projects"
+      title={
+        <>
           {project.name}
-        </h1>
-        {archived ? (
-          <span className="shrink-0 rounded-full bg-zinc-100 px-3.5 py-1.5 text-xs font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-            Archived
-          </span>
-        ) : null}
-      </div>
-      <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        {workspaceName} · You are {roleLabel(role)} ·{" "}
-        {tasks.length === 0
+          {archived ? (
+            <span className="ml-3 align-middle rounded-full bg-zinc-100 px-3.5 py-1.5 text-xs font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+              Archived
+            </span>
+          ) : null}
+        </>
+      }
+      subtitle={`${workspaceName} · You are ${roleLabel(role)} · ${
+        tasks.length === 0
           ? "No tasks yet"
-          : `${doneCount} of ${tasks.length} ${tasks.length === 1 ? "task" : "tasks"} done`}
-      </p>
+          : `${doneCount} of ${tasks.length} ${tasks.length === 1 ? "task" : "tasks"} done`
+      }`}
+      searchQuery={filters.q ?? ""}
+      newTaskHref={`/dashboard/projects/${project.id}`}
+    >
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+        <Link
+          href="/dashboard/projects"
+          className="text-sm font-semibold text-accent hover:underline dark:text-blue-400"
+        >
+          ← All projects
+        </Link>
+        <Link
+          href={`/dashboard/board?project=${project.id}`}
+          className="text-sm font-semibold text-accent hover:underline dark:text-blue-400"
+        >
+          Open board →
+        </Link>
+      </div>
       {project.description ? (
         <p className="mt-3 max-w-2xl leading-relaxed whitespace-pre-wrap text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
       ) : null}
 
-      <section className="mt-8 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="mb-4 text-lg font-bold">Add a task</h2>
         <TaskForm
           projectId={project.id}
@@ -382,7 +390,7 @@ export default async function ProjectDetailPage({
         </form>
 
         {tasks.length === 0 ? (
-          <div className="mt-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
             <p className="font-bold">No tasks yet</p>
             <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               Add the first task above. Tasks you add here appear as cards
@@ -390,7 +398,7 @@ export default async function ProjectDetailPage({
             </p>
           </div>
         ) : visibleTasks.length === 0 ? (
-          <div className="mt-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
             <p className="font-bold">No tasks match</p>
             <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               Nothing matches the current search and filters.{" "}
@@ -425,7 +433,7 @@ export default async function ProjectDetailPage({
         )}
       </section>
 
-      <section className="mt-10 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="text-lg font-bold">Labels</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           Labels belong to the whole workspace and can be attached to any
@@ -469,7 +477,7 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
-      <section className="mt-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="mb-4 text-lg font-bold">Project settings</h2>
         <EditProjectForm
           projectId={project.id}

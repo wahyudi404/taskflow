@@ -45,24 +45,29 @@ export default async function MembersPage() {
   const ownerCount = members.filter((member) => member.role === "OWNER").length;
 
   return (
-    <AppShell user={user} workspaces={workspaces} active={active} section="members">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Members</h1>
-      <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        {active
+    <AppShell
+      user={user}
+      workspaces={workspaces}
+      active={active}
+      section="members"
+      title="Members"
+      subtitle={
+        active
           ? `People in ${active.name}. You are ${roleLabel(active.role)}.`
-          : "Create a workspace before inviting your team."}
-      </p>
+          : "Create a workspace before inviting your team."
+      }
+    >
 
       {!active ? (
         <>
           <EmptyWorkspaceCard />
-          <section className="mt-5 max-w-xl rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+          <section className="mt-5 max-w-xl rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
             <CreateWorkspaceForm />
           </section>
         </>
       ) : (
         <>
-          <section className="mt-8 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+          <section className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="text-lg font-bold">
               {members.length} {members.length === 1 ? "member" : "members"}
             </h2>
@@ -125,12 +130,12 @@ export default async function MembersPage() {
           </section>
 
           {canInviteMembers(active.role) ? (
-            <section className="mt-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <section className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
               <h2 className="mb-4 text-lg font-bold">Invite a member</h2>
               <InviteMemberForm workspaceId={active.id} />
             </section>
           ) : (
-            <section className="mt-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <section className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
               <h2 className="text-lg font-bold">Invite a member</h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Only the Owner or an Admin can invite people to this
@@ -140,7 +145,7 @@ export default async function MembersPage() {
           )}
 
           {canLeaveWorkspace(active.role, ownerCount) ? (
-            <section className="mt-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <section className="mt-5 rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
               <h2 className="text-lg font-bold">Leave this workspace</h2>
               <p className="mt-2 mb-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 You will lose access to {active.name}. Your account and

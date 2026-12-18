@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const cardClassName =
-  "rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900";
+  "rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900";
 
 function formatDate(date: Date): string {
   return date.toLocaleDateString("en-GB", {
@@ -127,46 +127,24 @@ export default async function DashboardPage() {
   });
 
   return (
-    <AppShell user={user} workspaces={workspaces} active={active} section="dashboard">
-      <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-balance lg:mt-0">
-        Hello, {user.name}
-      </h1>
-      <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        {todayLabel} · Here is your team&apos;s work summary for today.
-        {active
-          ? ` You are ${roleLabel(active.role)} of ${active.name}.`
-          : ""}
-      </p>
+    <AppShell
+      user={user}
+      workspaces={workspaces}
+      active={active}
+      section="dashboard"
+      title={`Hello, ${user.name}`}
+      subtitle={`${todayLabel} · Here is your team's work summary for today.${
+        active ? ` You are ${roleLabel(active.role)} of ${active.name}.` : ""
+      }`}
+      newTaskHref={
+        firstProject
+          ? `/dashboard/projects/${firstProject.id}`
+          : "/dashboard/projects"
+      }
+    >
 
       {active && dashboard ? (
         <>
-          <form method="get" action="/dashboard/board" className="mt-6">
-            <label className="flex items-center gap-3 rounded-full bg-white px-5 py-1 shadow-sm dark:bg-zinc-900">
-              <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input
-                name="q"
-                type="search"
-                placeholder="Search tasks..."
-                aria-label="Search tasks"
-                className="min-w-0 flex-1 bg-transparent py-3.5 text-base outline-none placeholder:text-zinc-400"
-              />
-            </label>
-          </form>
-          <div className="mt-4 flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm dark:bg-zinc-900" aria-hidden="true">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0" /></svg>
-            </span>
-            <Link
-              href={firstProject ? `/dashboard/projects/${firstProject.id}` : "/dashboard/projects"}
-              className="rounded-full bg-zinc-950 px-6 py-3.5 text-base font-bold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-            >
-              + New Task
-            </Link>
-            <span className="ml-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent text-base font-extrabold text-white ring-4 ring-white dark:ring-zinc-900" aria-hidden="true">
-              {user.name.trim().charAt(0).toUpperCase()}
-            </span>
-          </div>
-
           <div className="mt-5 grid gap-5 lg:grid-cols-2">
             <section className={`${cardClassName} rounded-[32px] p-7`} aria-label="Completed today">
               <h2 className="text-xl font-extrabold tracking-tight">Completed Today</h2>
@@ -230,7 +208,7 @@ export default async function DashboardPage() {
         </>
       ) : dashboard.activeProjectCount === 0 ? (
         <>
-          <section className={`mt-8 ${cardClassName} sm:p-9`}>
+          <section className={`mt-5 ${cardClassName} sm:p-9`}>
             <h2 className="text-2xl font-bold tracking-tight">
               Start your first project
             </h2>
@@ -248,15 +226,11 @@ export default async function DashboardPage() {
               Create a project
             </Link>
           </section>
-          <section className={`mt-5 max-w-xl ${cardClassName}`}>
-            <h2 className="mb-4 text-lg font-bold">Create another workspace</h2>
-            <CreateWorkspaceForm compact />
-          </section>
         </>
       ) : (
         <>
           <section
-            className="mt-8 grid grid-cols-2 gap-5 xl:grid-cols-4"
+            className="mt-5 grid grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-4"
             aria-label="Task statistics"
           >
             <StatCard
@@ -470,10 +444,6 @@ export default async function DashboardPage() {
             </section>
           </div>
 
-          <section className={`mt-5 max-w-xl ${cardClassName}`}>
-            <h2 className="mb-4 text-lg font-bold">Create another workspace</h2>
-            <CreateWorkspaceForm compact />
-          </section>
         </>
       )}
     </AppShell>

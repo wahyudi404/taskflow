@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 const cardClassName =
-  "rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900";
+  "rounded-[32px] border border-zinc-200 bg-white p-5 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900";
 
 export default async function SettingsPage() {
   const user = await getCurrentUser();
@@ -31,13 +31,18 @@ export default async function SettingsPage() {
   const { workspaces, active } = await getActiveWorkspace(user.id);
 
   return (
-    <AppShell user={user} workspaces={workspaces} active={active} section="settings">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Settings</h1>
-      <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        {active
+    <AppShell
+      user={user}
+      workspaces={workspaces}
+      active={active}
+      section="settings"
+      title="Settings"
+      subtitle={
+        active
           ? `${active.name} · you are ${roleLabel(active.role)}.`
-          : "Your account settings."}
-      </p>
+          : "Your account settings."
+      }
+    >
 
       {!active ? (
         <>
@@ -47,7 +52,7 @@ export default async function SettingsPage() {
           </section>
         </>
       ) : (
-        <section className={`mt-8 ${cardClassName}`}>
+        <section className={`mt-5 ${cardClassName}`}>
           <h2 className="mb-4 text-lg font-bold">Workspace</h2>
           {canRenameWorkspace(active.role) ? (
             <RenameWorkspaceForm workspaceId={active.id} currentName={active.name} />
@@ -92,7 +97,7 @@ export default async function SettingsPage() {
       ) : null}
 
       {active && canDeleteWorkspace(active.role) ? (
-        <section className="mt-5 rounded-3xl border border-red-200 bg-white p-7 shadow-sm dark:border-red-950 dark:bg-zinc-900">
+        <section className="mt-5 rounded-[32px] border border-red-200 bg-white p-5 sm:p-7 shadow-sm dark:border-red-950 dark:bg-zinc-900">
           <h2 className="text-lg font-bold text-red-600 dark:text-red-400">
             Danger zone
           </h2>
