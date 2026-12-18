@@ -4,16 +4,19 @@ Project management for small teams: workspaces with Owner/Admin/Member
 roles, projects, and a drag-and-drop Kanban board (To Do → In Progress →
 Done).
 
-> **Status: in development.** The foundation stage is in place — app shell,
-> database schema, Docker setup, tests, and CI. Accounts, workspaces, and
-> the board itself are being built stage by stage; see the roadmap below.
+> **Status: in development.** The foundation and auth stages are in place —
+> app shell, database schema, Docker setup, tests, CI, and accounts with
+> register, log in, log out, and a protected dashboard. Workspaces and the
+> board itself are being built stage by stage; see the roadmap below.
 
 ## Features (planned MVP)
 
-- Register and log in with email + password and secure sessions. There is
-  no built-in administrator account and no default credentials: you install
-  TaskFlow, register your own account, and become the Owner of your
-  workspace.
+- Register and log in with email + password and secure sessions
+  (available now). Passwords are hashed with scrypt; session cookies are
+  httpOnly and the database stores only a hash of each session token.
+  There is no built-in administrator account and no default credentials:
+  you install TaskFlow, register your own account, and become the Owner
+  of your workspace.
 - Workspaces with member invitations and Owner/Admin/Member roles.
 - Projects inside a workspace: create, edit, archive.
 - Tasks with assignees, due dates, priorities, and labels.
@@ -97,7 +100,7 @@ taskflow/
 ├── src/
 │   ├── app/            # pages (App Router)
 │   ├── components/     # UI components
-│   └── lib/            # db client, helpers
+│   └── lib/            # db client, auth, sessions, helpers
 ├── prisma/             # schema.prisma + migrations
 ├── tests/              # Vitest unit tests
 ├── docker-compose.yml
@@ -109,7 +112,7 @@ taskflow/
 
 1. **Foundation** — repo, Next.js + TypeScript + Tailwind, Prisma schema,
    Docker, CI. ✅
-2. **Auth** — register, log in, log out, protected pages.
+2. **Auth** — register, log in, log out, protected pages. ✅
 3. **Workspaces & roles** — create workspaces, invite members, permission
    checks.
 4. **Projects & tasks** — full CRUD through the API and UI.

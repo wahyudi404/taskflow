@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const features = [
@@ -21,8 +22,8 @@ const features = [
 
 const roadmap = [
   { stage: "1", name: "Foundation", detail: "Next.js, TypeScript, Tailwind, Prisma schema, Docker, CI", state: "Done" },
-  { stage: "2", name: "Auth", detail: "Register, log in, log out, protected pages", state: "Next" },
-  { stage: "3", name: "Workspaces & roles", detail: "Create workspaces, invite members, permission checks", state: "Planned" },
+  { stage: "2", name: "Auth", detail: "Register, log in, log out, protected pages", state: "Done" },
+  { stage: "3", name: "Workspaces & roles", detail: "Create workspaces, invite members, permission checks", state: "Next" },
   { stage: "4", name: "Projects & tasks", detail: "Full CRUD through the API and UI", state: "Planned" },
   { stage: "5", name: "Kanban", detail: "Drag-and-drop, saved order, search and filters", state: "Planned" },
   { stage: "6", name: "Dashboard", detail: "Statistics and charts from real data", state: "Planned" },
@@ -79,6 +80,12 @@ export default function Home() {
           <a href="#roadmap" className="hidden rounded-full px-4 py-2 text-sm font-medium text-zinc-600 transition hover:bg-white hover:text-zinc-950 sm:block dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white">
             Roadmap
           </a>
+          <Link
+            href="/login"
+            className="rounded-full px-4 py-2 text-sm font-medium text-zinc-600 transition hover:bg-white hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
+          >
+            Log in
+          </Link>
           <a
             href="https://github.com/wxyz47/taskflow"
             className="rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
@@ -94,7 +101,7 @@ export default function Home() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
               <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              In development — foundation stage
+              In development — auth stage
             </p>
             <h1 className="mt-6 text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
               Project management for small teams, without the clutter.
@@ -105,12 +112,12 @@ export default function Home() {
               to Done.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#roadmap" className="rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
-                See the roadmap
-              </a>
-              <a href="#features" className="rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold transition hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-500">
-                Explore features
-              </a>
+              <Link href="/register" className="rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+                Create account
+              </Link>
+              <Link href="/login" className="rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold transition hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:border-zinc-500">
+                Log in
+              </Link>
             </div>
           </div>
           <BoardPreview />
@@ -131,8 +138,8 @@ export default function Home() {
         <section id="roadmap" className="scroll-mt-8 py-12">
           <h2 className="text-3xl font-bold tracking-tight">Build roadmap</h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-400">
-            TaskFlow is built in public, one verified stage at a time. The foundation
-            below is in place; accounts and workspaces come next.
+            TaskFlow is built in public, one verified stage at a time. Accounts
+            are live; workspaces and roles come next.
           </p>
           <ol className="mt-8 space-y-3">
             {roadmap.map((item) => (
