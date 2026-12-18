@@ -75,50 +75,20 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-## Deploy
+## Production
 
-TaskFlow is a standard Next.js app backed by PostgreSQL, so it runs
-anywhere Node.js 20+ and a Postgres database are available. Two
-common setups:
+Build and run the production server against your PostgreSQL database:
 
-### Vercel + hosted PostgreSQL
+```bash
+npm run build
+npm run db:deploy
+npm start
+```
 
-1. Create a PostgreSQL database (for example Neon, Supabase, or
-   Vercel Postgres) and copy its connection string.
-2. Import this repository into Vercel.
-3. Set the environment variables:
-   - `DATABASE_URL` — the PostgreSQL connection string.
-   - `NEXT_PUBLIC_APP_URL` — your public URL, for example
-     `https://taskflow.example.com` (used for metadata links).
-4. Apply the database migrations against the production database:
-
-   ```bash
-   DATABASE_URL="postgresql://…" npm run db:deploy
-   ```
-
-5. Deploy. Re-run `db:deploy` whenever new migrations land.
-
-### Railway (app + PostgreSQL in one project)
-
-1. Create a Railway project and add a PostgreSQL service.
-2. Add this repository as a service; Railway detects the Dockerfile.
-   The container applies migrations on start
-   (`prisma migrate deploy`).
-3. Set `DATABASE_URL` to the PostgreSQL service's connection string
-   (use a variable reference) and `NEXT_PUBLIC_APP_URL` to your
-   public domain.
-4. Deploy and open the generated domain.
-
-### Deployment notes
-
-- **HTTPS is required in production.** Session cookies are marked
-  `Secure` outside development, so logins only persist over HTTPS
-  (or on `localhost`). Put the app behind your platform's TLS
-  termination — Vercel and Railway do this for you.
-- Never commit a real `.env` file; set secrets in your platform's
-  environment settings.
-- The auth rate limiter is per instance (see Features). For a
-  multi-instance deployment, add platform-level rate limiting.
+The included `Dockerfile` does the same in a container and applies
+migrations on start. Serve the app over HTTPS in production: session
+cookies are marked `Secure` outside development, so logins only
+persist over HTTPS (or on `localhost`).
 
 ## Environment variables
 
