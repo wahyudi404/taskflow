@@ -1,17 +1,25 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import {
   hashPassword,
+  hashSessionToken,
+  isValidEmail,
   normalizeEmail,
   validateLoginInput,
   validateRegisterInput,
   verifyPassword,
   type FieldErrors,
 } from "@/lib/auth";
-import { createSession, destroySession } from "@/lib/session";
+import {
+  createSession,
+  destroySession,
+  getCurrentUser,
+  SESSION_COOKIE,
+} from "@/lib/session";
 
 export type AuthFormState = {
   errors: FieldErrors;
@@ -109,4 +117,109 @@ export async function loginAction(
 export async function logoutAction(): Promise<void> {
   await destroySession();
   redirect("/login");
+}
+
+export type AccountFormState = {
+  error?: string;
+  message?: string;
+  values: { email?: string };
+};
+
+/** Delete every session of the user except the one making the request. */
+async function revokeOtherSessions(userId: string): Promise<void> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE)?.value;
+  await db.session.deleteMany({
+    where: {
+      userId,
+      ...(token ? { tokenHash: { not: hashSessionToken(token) } } : {}),
+    },
+  });
+}
+
+export async function changeEmailAction(
+  _previous: AccountFormState,
+  formData: FormData,
+): Promise<AccountFormState> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  const email = String(formData.get("email") ?? "");
+  const currentPassword = String(formData.get("currentPassword") ?? "");
+  const values = { email };
+
+  const normalizedEmail = normalizeEmail(email);
+  if (!normalizedEmail || !isValidEmail(normalizedEmail)) {
+    return { error: "Please enter a valid email address.", values };
+  }
+  if (normalizedEmail === user.email) {
+    return { error: "That is already your email address.", values };
+  }
+
+  const account = await db.user.findUnique({
+    where: { id: user.id },
+    select: { passwordHash: true },
+  });
+  if (!account || !(await verifyPassword(currentPassword, account.passwordHash))) {
+    return { error: "Your current password is incorrect.", values };
+  }
+
+  try {
+    await db.user.update({
+      where: { id: user.id },
+      data: { email: normalizedEmail },
+    });
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return { error: "An account with this email already exists.", values };
+    }
+    throw error;
+  }
+
+  await revokeOtherSessions(user.id);
+  return {
+    message: "Email updated. Other devices have been signed out.",
+    values: { email: normalizedEmail },
+  };
+}
+
+export async function changePasswordAction(
+  _previous: AccountFormState,
+  formData: FormData,
+): Promise<AccountFormState> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  const currentPassword = String(formData.get("currentPassword") ?? "");
+  const newPassword = String(formData.get("newPassword") ?? "");
+  const confirmPassword = String(formData.get("confirmPassword") ?? "");
+
+  if (newPassword.length < 8) {
+    return { error: "New password must be at least 8 characters.", values: {} };
+  }
+  if (newPassword.length > 128) {
+    return { error: "New password must be 128 characters or fewer.", values: {} };
+  }
+  if (confirmPassword !== newPassword) {
+    return { error: "New passwords do not match.", values: {} };
+  }
+
+  const account = await db.user.findUnique({
+    where: { id: user.id },
+    select: { passwordHash: true },
+  });
+  if (!account || !(await verifyPassword(currentPassword, account.passwordHash))) {
+    return { error: "Your current password is incorrect.", values: {} };
+  }
+
+  await db.user.update({
+    where: { id: user.id },
+    data: { passwordHash: await hashPassword(newPassword) },
+  });
+  await revokeOtherSessions(user.id);
+  return {
+    message: "Password updated. Other devices have been signed out.",
+    values: {},
+  };
 }

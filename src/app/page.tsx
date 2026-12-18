@@ -23,8 +23,8 @@ const features = [
 const roadmap = [
   { stage: "1", name: "Foundation", detail: "Next.js, TypeScript, Tailwind, Prisma schema, Docker, CI", state: "Done" },
   { stage: "2", name: "Auth", detail: "Register, log in, log out, protected pages", state: "Done" },
-  { stage: "3", name: "Workspaces & roles", detail: "Create workspaces, invite members, permission checks", state: "Next" },
-  { stage: "4", name: "Projects & tasks", detail: "Full CRUD through the API and UI", state: "Planned" },
+  { stage: "3", name: "Workspaces & roles", detail: "Create workspaces, invite members, permission checks", state: "Done" },
+  { stage: "4", name: "Projects & tasks", detail: "Full CRUD through the API and UI", state: "Next" },
   { stage: "5", name: "Kanban", detail: "Drag-and-drop, saved order, search and filters", state: "Planned" },
   { stage: "6", name: "Dashboard", detail: "Statistics and charts from real data", state: "Planned" },
 ];
@@ -101,7 +101,7 @@ export default function Home() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
               <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              In development — auth stage
+              In development — workspaces stage
             </p>
             <h1 className="mt-6 text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
               Project management for small teams, without the clutter.
@@ -139,7 +139,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold tracking-tight">Build roadmap</h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-400">
             TaskFlow is built in public, one verified stage at a time. Accounts
-            are live; workspaces and roles come next.
+            and workspaces with roles are live; projects and tasks come next.
           </p>
           <ol className="mt-8 space-y-3">
             {roadmap.map((item) => (

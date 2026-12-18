@@ -4,10 +4,12 @@ Project management for small teams: workspaces with Owner/Admin/Member
 roles, projects, and a drag-and-drop Kanban board (To Do → In Progress →
 Done).
 
-> **Status: in development.** The foundation and auth stages are in place —
-> app shell, database schema, Docker setup, tests, CI, and accounts with
-> register, log in, log out, and a protected dashboard. Workspaces and the
-> board itself are being built stage by stage; see the roadmap below.
+> **Status: in development.** The foundation, auth, and workspaces stages
+> are in place — app shell, database schema, Docker setup, tests, CI,
+> accounts with register, log in, and log out, and workspaces with
+> Owner/Admin/Member roles, invitations by email, and server-side
+> permission checks. Projects, tasks, and the board itself are being
+> built stage by stage; see the roadmap below.
 
 ## Features (planned MVP)
 
@@ -17,7 +19,12 @@ Done).
   There is no built-in administrator account and no default credentials:
   you install TaskFlow, register your own account, and become the Owner
   of your workspace.
-- Workspaces with member invitations and Owner/Admin/Member roles.
+- Workspaces with member invitations and Owner/Admin/Member roles
+  (available now). Owners and Admins invite registered accounts by
+  email; only the Owner changes roles or deletes the workspace, and
+  every query and action is checked against the signed-in user's
+  membership on the server. Account settings include changing your
+  email or password after confirming your current password.
 - Projects inside a workspace: create, edit, archive.
 - Tasks with assignees, due dates, priorities, and labels.
 - Kanban board with drag-and-drop; card order is saved to the database.
@@ -114,7 +121,7 @@ taskflow/
    Docker, CI. ✅
 2. **Auth** — register, log in, log out, protected pages. ✅
 3. **Workspaces & roles** — create workspaces, invite members, permission
-   checks.
+   checks. ✅
 4. **Projects & tasks** — full CRUD through the API and UI.
 5. **Kanban** — drag-and-drop, saved order, search and filters.
 6. **Dashboard** — statistics and charts from real data.
