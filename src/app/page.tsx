@@ -43,7 +43,7 @@ const roadmap = [
   { stage: "5", name: "Kanban", detail: "Drag-and-drop, saved order, search and filters", state: "Done" },
   { stage: "6", name: "Dashboard", detail: "Statistics and charts from real data", state: "Done" },
   { stage: "7", name: "Polish", detail: "Screenshots, complete README, deploy guide", state: "Done" },
-  { stage: "8", name: "Tests", detail: "Permission tests, task API tests, one end-to-end happy path", state: "Next" },
+  { stage: "8", name: "Tests", detail: "Permission tests, task API tests, one end-to-end happy path", state: "Done" },
 ];
 
 const stack = ["TypeScript", "Next.js", "Tailwind CSS", "PostgreSQL", "Prisma", "Docker", "Vitest", "GitHub Actions"];
@@ -155,8 +155,9 @@ export default function Home() {
         <section id="roadmap" className="scroll-mt-8 py-12">
           <h2 className="text-3xl font-bold tracking-tight">Build roadmap</h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-400">
-            TaskFlow is built in public, one verified stage at a time. The
-            full MVP is in place; the remaining stage hardens the test suite.
+            TaskFlow was built in public, one verified stage at a time.
+            All eight roadmap stages are complete and the MVP is ready to
+            self-host.
           </p>
           <ol className="mt-8 space-y-3">
             {roadmap.map((item) => (

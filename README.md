@@ -6,12 +6,11 @@ In Progress → Done), and a statistics dashboard computed from real data.
 
 ![TaskFlow landing page](docs/screenshots/landing.png)
 
-> **Status: MVP complete, hardening in progress.** Foundation, auth,
-> workspaces, projects & tasks, Kanban, dashboard, and polish are in
-> place. The remaining roadmap stage expands the automated test suite.
-> TaskFlow is self-hostable: run it with Docker Compose, or deploy it
-> to a Node.js host with a PostgreSQL database (see
-> [Deploy](#deploy)).
+> **Status: MVP complete.** All eight roadmap stages — foundation,
+> auth, workspaces, projects & tasks, Kanban, dashboard, polish, and
+> tests — are in place. TaskFlow is self-hostable: run it with Docker
+> Compose, or deploy it to a Node.js host with a PostgreSQL database
+> (see [Deploy](#deploy)).
 
 ## Features
 
@@ -167,6 +166,7 @@ See [`.env.example`](.env.example). Never commit a real `.env` file.
 | `npm run lint`      | Lint with ESLint                          |
 | `npm run typecheck` | Type-check with TypeScript                |
 | `npm test`          | Run the Vitest suite                      |
+| `npm run test:e2e`  | End-to-end check against a running app    |
 | `npm run db:migrate` | Create/apply migrations in development   |
 | `npm run db:deploy` | Apply migrations in production            |
 | `npm run db:studio` | Open Prisma Studio                        |
@@ -201,7 +201,33 @@ taskflow/
 7. **Polish** — screenshots, complete README, deploy guide,
    accessibility, auth rate limiting. ✅
 8. **Tests** — cross-workspace permission tests, task API tests, one
-   end-to-end happy path.
+   end-to-end happy path. ✅
+
+## Testing
+
+```bash
+npm test          # unit + permission integration tests (Vitest)
+npm run test:e2e  # end-to-end happy path against a running instance
+```
+
+`npm test` is hermetic — no database or network needed — and runs in
+CI on every push. It covers password hashing and session tokens,
+input validation, workspace role rules, project/task/label rules,
+Kanban positions and filters, dashboard aggregation, auth rate
+limiting, and the server-side permission gates: membership, project,
+board-move, dashboard, and session lookups run against an in-memory
+fake of the Prisma client, so a guessed ID from another workspace is
+proven to resolve to nothing and a non-member's board move writes
+nothing.
+
+`npm run test:e2e` drives the real HTTP surface of a running app
+backed by a throwaway PostgreSQL database: register two accounts,
+create a workspace, invite the second account, create a project and
+a task, move the card to Done through the board API, verify the
+dashboard numbers, and log out. It uses unique emails per run, so it
+can be re-run safely. It is not part of the main CI suite because it
+needs PostgreSQL and a built app; run it manually against a test
+database (see the header of `scripts/e2e.mjs`).
 
 ## License
 
