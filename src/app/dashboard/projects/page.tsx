@@ -77,6 +77,14 @@ function ProjectCard({
         >
           Open project
         </Link>
+        {!archived ? (
+          <Link
+            href={`/dashboard/board?project=${project.id}`}
+            className="rounded-full border border-zinc-300 px-4 py-2 text-sm font-semibold transition hover:border-zinc-400 dark:border-zinc-700 dark:hover:border-zinc-500"
+          >
+            Open board
+          </Link>
+        ) : null}
         {archived ? <RestoreProjectForm projectId={project.id} /> : null}
         {archived && canDeleteProject(role) ? (
           <DeleteProjectForm projectId={project.id} projectName={project.name} />

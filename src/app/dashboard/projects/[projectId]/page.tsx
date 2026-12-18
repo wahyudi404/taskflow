@@ -255,6 +255,12 @@ export default async function ProjectDetailPage({
       >
         ← All projects
       </Link>
+      <Link
+        href={`/dashboard/board?project=${project.id}`}
+        className="ml-4 text-sm font-semibold text-accent hover:underline"
+      >
+        Open board →
+      </Link>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <h1 className="min-w-0 text-3xl font-bold tracking-tight break-words sm:text-4xl">
           {project.name}
@@ -379,8 +385,8 @@ export default async function ProjectDetailPage({
           <div className="mt-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <p className="font-bold">No tasks yet</p>
             <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Add the first task above. Tasks you add here will appear on
-              the Kanban board when that stage lands.
+              Add the first task above. Tasks you add here appear as cards
+              on the Kanban board.
             </p>
           </div>
         ) : visibleTasks.length === 0 ? (

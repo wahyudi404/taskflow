@@ -4,14 +4,15 @@ Project management for small teams: workspaces with Owner/Admin/Member
 roles, projects, and a drag-and-drop Kanban board (To Do → In Progress →
 Done).
 
-> **Status: in development.** The foundation, auth, workspaces, and
-> projects & tasks stages are in place — app shell, database schema,
-> Docker setup, tests, CI, accounts with register, log in, and log out,
-> workspaces with Owner/Admin/Member roles and invitations by email,
-> and projects with tasks, assignees, due dates, priorities, labels,
-> search, and filters, all checked against workspace membership on the
-> server. The Kanban board itself is being built next; see the roadmap
-> below.
+> **Status: in development.** The foundation, auth, workspaces,
+> projects & tasks, and Kanban stages are in place — app shell,
+> database schema, Docker setup, tests, CI, accounts with register,
+> log in, and log out, workspaces with Owner/Admin/Member roles and
+> invitations by email, projects with tasks, assignees, due dates,
+> priorities, and labels, and a drag-and-drop Kanban board whose card
+> order is saved to the database, all checked against workspace
+> membership on the server. The statistics dashboard is being built
+> next; see the roadmap below.
 
 ## Features (planned MVP)
 
@@ -33,7 +34,10 @@ Done).
 - Tasks with assignees, due dates, priorities, and labels (available
   now), including workspace labels, completion timestamps, and
   search/filter by title, status, priority, and assignee.
-- Kanban board with drag-and-drop; card order is saved to the database.
+- Kanban board with drag-and-drop (available now); card order is saved
+  to the database as fractional positions, moving a card into Done
+  stamps its completion time, and touch screens get move/reorder
+  buttons on every card.
 - Statistics dashboard: totals, completed work, overdue tasks, and a
   14-day activity chart, all computed from real data.
 - Search and filters by member, priority, and due date.
@@ -129,7 +133,7 @@ taskflow/
 3. **Workspaces & roles** — create workspaces, invite members, permission
    checks. ✅
 4. **Projects & tasks** — full CRUD through the API and UI. ✅
-5. **Kanban** — drag-and-drop, saved order, search and filters.
+5. **Kanban** — drag-and-drop, saved order, search and filters. ✅
 6. **Dashboard** — statistics and charts from real data.
 7. **Polish** — screenshots, complete README, online deploy.
 8. **Tests** — cross-workspace permission tests, task API tests, one
