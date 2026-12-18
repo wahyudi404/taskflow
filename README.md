@@ -24,37 +24,15 @@ In Progress → Done), and a statistics dashboard computed from real data.
 
 ## Screenshots
 
-### Sign in
-
-![TaskFlow sign-in screen](docs/screenshots/login.png)
-
-### Dashboard
-
-![TaskFlow dashboard with statistics and activity chart](docs/screenshots/dashboard.png)
-
-### Projects
-
-![TaskFlow project list](docs/screenshots/projects.png)
-
-### Tasks
-
-![TaskFlow project detail with task form](docs/screenshots/task.png)
-
-### Kanban board
-
-![TaskFlow Kanban board with three columns](docs/screenshots/board.png)
-
-### Members & roles
-
-![TaskFlow members and roles](docs/screenshots/members.png)
-
-### Settings
-
-![TaskFlow workspace and account settings](docs/screenshots/settings.png)
-
-### Dark mode
-
-![TaskFlow dashboard in dark mode](docs/screenshots/dark.png)
+| Sign in | Dashboard |
+| --- | --- |
+| ![TaskFlow sign-in screen](docs/screenshots/login.png) | ![TaskFlow dashboard with statistics and activity chart](docs/screenshots/dashboard.png) |
+| **Projects** | **Tasks** |
+| ![TaskFlow project list](docs/screenshots/projects.png) | ![TaskFlow project detail with task form](docs/screenshots/task.png) |
+| **Kanban board** | **Members & roles** |
+| ![TaskFlow Kanban board with three columns](docs/screenshots/board.png) | ![TaskFlow members and roles](docs/screenshots/members.png) |
+| **Settings** | **Dark mode** |
+| ![TaskFlow workspace and account settings](docs/screenshots/settings.png) | ![TaskFlow dashboard in dark mode](docs/screenshots/dark.png) |
 
 
 ## Tech stack
