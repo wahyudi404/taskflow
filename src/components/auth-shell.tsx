@@ -71,8 +71,8 @@ export function AuthShell({
           </div>
           <MiniBoard />
           <p className="text-sm text-zinc-400">
-            No built-in administrator account — you register your own account
-            and own your workspace.
+            Register your own account to get started and own your
+            workspace.
           </p>
         </section>
 

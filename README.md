@@ -5,23 +5,24 @@ roles, projects, and a drag-and-drop Kanban board (To Do → In Progress →
 Done).
 
 > **Status: in development.** The foundation, auth, workspaces,
-> projects & tasks, and Kanban stages are in place — app shell,
+> projects & tasks, Kanban, and dashboard stages are in place — app shell,
 > database schema, Docker setup, tests, CI, accounts with register,
 > log in, and log out, workspaces with Owner/Admin/Member roles and
 > invitations by email, projects with tasks, assignees, due dates,
 > priorities, and labels, and a drag-and-drop Kanban board whose card
-> order is saved to the database, all checked against workspace
-> membership on the server. The statistics dashboard is being built
-> next; see the roadmap below.
+> order is saved to the database, and a statistics dashboard with
+> totals, overdue work, deadlines, and a 14-day activity chart, all
+> computed from real data and checked against workspace membership
+> on the server. Polish and an online deploy come next; see the
+> roadmap below.
 
 ## Features (planned MVP)
 
 - Register and log in with email + password and secure sessions
   (available now). Passwords are hashed with scrypt; session cookies are
   httpOnly and the database stores only a hash of each session token.
-  There is no built-in administrator account and no default credentials:
-  you install TaskFlow, register your own account, and become the Owner
-  of your workspace.
+  Register your own account to get started; you become the Owner of
+  your workspace.
 - Workspaces with member invitations and Owner/Admin/Member roles
   (available now). Owners and Admins invite registered accounts by
   email; only the Owner changes roles or deletes the workspace, and
@@ -38,8 +39,11 @@ Done).
   to the database as fractional positions, moving a card into Done
   stamps its completion time, and touch screens get move/reorder
   buttons on every card.
-- Statistics dashboard: totals, completed work, overdue tasks, and a
-  14-day activity chart, all computed from real data.
+- Statistics dashboard (available now): totals, completed work,
+  in-progress and overdue tasks, completion percentage, upcoming
+  deadlines, tasks assigned to you, per-project progress, recent
+  activity, and a 14-day completed/created activity chart (UTC days),
+  all computed from real data in active projects.
 - Search and filters by member, priority, and due date.
 - Dark mode.
 
@@ -134,7 +138,7 @@ taskflow/
    checks. ✅
 4. **Projects & tasks** — full CRUD through the API and UI. ✅
 5. **Kanban** — drag-and-drop, saved order, search and filters. ✅
-6. **Dashboard** — statistics and charts from real data.
+6. **Dashboard** — statistics and charts from real data. ✅
 7. **Polish** — screenshots, complete README, online deploy.
 8. **Tests** — cross-workspace permission tests, task API tests, one
    end-to-end happy path.
