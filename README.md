@@ -28,8 +28,6 @@ In Progress → Done), and a statistics dashboard computed from real data.
 | --- | --- |
 | ![TaskFlow dashboard with statistics and activity chart](docs/screenshots/dashboard.png) | ![TaskFlow Kanban board with three columns](docs/screenshots/board.png) |
 
-Screenshots are taken from a local instance seeded with sample data
-for illustration.
 
 ## Tech stack
 
