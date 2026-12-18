@@ -1,10 +1,41 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const description =
+  "TaskFlow is a project management app for small teams: workspaces with Owner/Admin/Member roles, projects and tasks, a drag-and-drop Kanban board, and a statistics dashboard.";
+
 export const metadata: Metadata = {
-  title: "TaskFlow — Project management for small teams",
-  description:
-    "TaskFlow is a project management app for small teams: workspaces with Owner/Admin/Member roles, projects, and a drag-and-drop Kanban board.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  ),
+  title: {
+    default: "TaskFlow — Project management for small teams",
+    template: "%s · TaskFlow",
+  },
+  description,
+  applicationName: "TaskFlow",
+  authors: [{ name: "Wahyudi" }],
+  keywords: [
+    "project management",
+    "Kanban",
+    "workspaces",
+    "team tasks",
+    "open source",
+    "self-hosted",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "TaskFlow",
+    title: "TaskFlow — Project management for small teams",
+    description,
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "TaskFlow — Project management for small teams",
+    description,
+  },
+  robots: { index: true, follow: true },
 };
 
 // Runs before first paint so a saved dark preference never flashes light.

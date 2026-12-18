@@ -18,7 +18,7 @@ import {
 import { roleLabel } from "@/lib/workspaces";
 
 export const metadata: Metadata = {
-  title: "Board — TaskFlow",
+  title: "Board",
 };
 
 export default async function BoardPage({
@@ -158,7 +158,7 @@ export default async function BoardPage({
             )}
             <Link
               href={`/dashboard/projects/${selected.id}`}
-              className="pb-1 text-sm font-semibold text-accent hover:underline"
+              className="pb-1 text-sm font-semibold text-accent hover:underline dark:text-blue-400"
             >
               Project page & tasks →
             </Link>

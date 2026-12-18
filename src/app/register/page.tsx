@@ -6,7 +6,7 @@ import { RegisterForm } from "@/components/auth-forms";
 import { getCurrentUser } from "@/lib/session";
 
 export const metadata: Metadata = {
-  title: "Create account — TaskFlow",
+  title: "Create account",
 };
 
 export default async function RegisterPage() {
@@ -20,7 +20,7 @@ export default async function RegisterPage() {
       footer={
         <p>
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-accent hover:underline">
+          <Link href="/login" className="font-semibold text-accent hover:underline dark:text-blue-400">
             Log in
           </Link>
         </p>

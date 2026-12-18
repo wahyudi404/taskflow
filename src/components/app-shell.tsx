@@ -51,7 +51,7 @@ function WorkspaceSwitcher({
     <form action={switchWorkspaceAction} className="mt-6">
       <label
         htmlFor="workspace-switcher"
-        className="mb-1.5 block px-2 text-xs font-bold tracking-wide text-zinc-500 uppercase dark:text-zinc-400"
+        className="mb-1.5 block px-2 text-xs font-bold tracking-wide text-zinc-600 uppercase dark:text-zinc-400"
       >
         Workspace
       </label>
@@ -121,10 +121,10 @@ export function AppShell({
           {upcoming.map((item) => (
             <span
               key={item}
-              className="flex items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium text-zinc-400 dark:text-zinc-500"
+              className="flex items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium text-zinc-400 dark:text-zinc-400"
             >
               {item}
-              <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-bold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+              <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
                 Soon
               </span>
             </span>
@@ -141,7 +141,7 @@ export function AppShell({
             </span>
             <span className="min-w-0">
               <span className="block truncate text-sm font-bold">{user.name}</span>
-              <span className="block truncate text-sm text-zinc-500 dark:text-zinc-400">
+              <span className="block truncate text-sm text-zinc-600 dark:text-zinc-400">
                 {user.email}
               </span>
             </span>
@@ -200,7 +200,7 @@ export function AppShell({
             {upcoming.map((item) => (
               <span
                 key={item}
-                className="rounded-full px-4 py-2 text-sm font-medium text-zinc-400 dark:text-zinc-500"
+                className="rounded-full px-4 py-2 text-sm font-medium text-zinc-400 dark:text-zinc-400"
               >
                 {item} · Soon
               </span>

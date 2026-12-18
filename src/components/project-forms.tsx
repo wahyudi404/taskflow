@@ -51,7 +51,7 @@ function Feedback({
   }
   if (message) {
     return (
-      <p role="status" className="text-sm font-medium text-accent">
+      <p role="status" className="text-sm font-medium text-accent dark:text-blue-400">
         {message}
       </p>
     );
@@ -84,7 +84,7 @@ export function CreateProjectForm({ workspaceId }: { workspaceId: string }) {
       </div>
       <div>
         <label htmlFor={`project-description-${uid}`} className="mb-1.5 block text-sm font-semibold">
-          Description <span className="font-medium text-zinc-500 dark:text-zinc-400">(optional)</span>
+          Description <span className="font-medium text-zinc-600 dark:text-zinc-400">(optional)</span>
         </label>
         <textarea
           id={`project-description-${uid}`}
@@ -136,7 +136,7 @@ export function EditProjectForm({
       </div>
       <div>
         <label htmlFor={`edit-project-description-${uid}`} className="mb-1.5 block text-sm font-semibold">
-          Description <span className="font-medium text-zinc-500 dark:text-zinc-400">(optional)</span>
+          Description <span className="font-medium text-zinc-600 dark:text-zinc-400">(optional)</span>
         </label>
         <textarea
           id={`edit-project-description-${uid}`}
@@ -285,7 +285,7 @@ export function TaskForm({
       </div>
       <div>
         <label htmlFor={`task-description-${uid}`} className="mb-1.5 block text-sm font-semibold">
-          Description <span className="font-medium text-zinc-500 dark:text-zinc-400">(optional)</span>
+          Description <span className="font-medium text-zinc-600 dark:text-zinc-400">(optional)</span>
         </label>
         <textarea
           id={`task-description-${uid}`}
@@ -351,7 +351,7 @@ export function TaskForm({
         </div>
         <div>
           <label htmlFor={`task-due-${uid}`} className="mb-1.5 block text-sm font-semibold">
-            Due date <span className="font-medium text-zinc-500 dark:text-zinc-400">(optional)</span>
+            Due date <span className="font-medium text-zinc-600 dark:text-zinc-400">(optional)</span>
           </label>
           <input
             id={`task-due-${uid}`}

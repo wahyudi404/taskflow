@@ -15,7 +15,7 @@ import { getActiveWorkspace } from "@/lib/workspace-server";
 import { roleLabel } from "@/lib/workspaces";
 
 export const metadata: Metadata = {
-  title: "Dashboard — TaskFlow",
+  title: "Dashboard",
 };
 
 const cardClassName =
@@ -43,7 +43,7 @@ function StatCard({
 }) {
   return (
     <article className={cardClassName}>
-      <p className="text-xs font-bold tracking-wide text-accent uppercase">
+      <p className="text-xs font-bold tracking-wide text-accent uppercase dark:text-blue-400">
         {label}
       </p>
       <p
@@ -65,7 +65,7 @@ function TaskListRow({ task, now }: { task: DashboardTaskRow; now: Date }) {
       <div className="min-w-0">
         <Link
           href={`/dashboard/projects/${task.projectId}`}
-          className="font-semibold break-words hover:text-accent hover:underline"
+          className="font-semibold break-words hover:text-accent hover:underline dark:hover:text-blue-400"
         >
           {task.title}
         </Link>
@@ -87,7 +87,7 @@ function TaskListRow({ task, now }: { task: DashboardTaskRow; now: Date }) {
           {overdue ? " (overdue)" : ""}
         </p>
       ) : (
-        <p className="shrink-0 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="shrink-0 text-sm text-zinc-600 dark:text-zinc-400">
           No due date
         </p>
       )}
@@ -198,7 +198,7 @@ export default async function DashboardPage() {
             </section>
 
             <section className={cardClassName} aria-label="Completion">
-              <p className="text-xs font-bold tracking-wide text-accent uppercase">
+              <p className="text-xs font-bold tracking-wide text-accent uppercase dark:text-blue-400">
                 Completion
               </p>
               <p className="mt-2 text-6xl font-bold tracking-tight">
@@ -302,7 +302,7 @@ export default async function DashboardPage() {
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <Link
                         href={`/dashboard/projects/${project.id}`}
-                        className="font-semibold break-words hover:text-accent hover:underline"
+                        className="font-semibold break-words hover:text-accent hover:underline dark:hover:text-blue-400"
                       >
                         {project.name}
                       </Link>
@@ -351,14 +351,14 @@ export default async function DashboardPage() {
                           {event.projectName}
                         </p>
                       </div>
-                      <p className="shrink-0 text-sm text-zinc-500 dark:text-zinc-400">
+                      <p className="shrink-0 text-sm text-zinc-600 dark:text-zinc-400">
                         {formatDate(event.at)}
                       </p>
                     </li>
                   ))}
                 </ul>
               )}
-              <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="mt-3 text-xs text-zinc-600 dark:text-zinc-400">
                 Derived from project and task created/completed
                 timestamps.
               </p>

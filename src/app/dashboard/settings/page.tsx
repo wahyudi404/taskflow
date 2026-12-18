@@ -18,7 +18,7 @@ import {
 } from "@/lib/workspaces";
 
 export const metadata: Metadata = {
-  title: "Settings — TaskFlow",
+  title: "Settings",
 };
 
 const cardClassName =

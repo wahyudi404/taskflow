@@ -139,7 +139,7 @@ export function ActivityChart({ buckets }: { buckets: ActivityBucket[] }) {
           );
         })}
       </svg>
-      <figcaption className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+      <figcaption className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
         Last {buckets.length} days (UTC), tasks in active projects only.
         Completed counts the day a task was finished; created counts the
         day it was added.

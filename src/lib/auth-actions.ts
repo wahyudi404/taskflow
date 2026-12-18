@@ -1,6 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -15,6 +15,11 @@ import {
   type FieldErrors,
 } from "@/lib/auth";
 import {
+  createRateLimiter,
+  formatRetryAfter,
+  type RateLimiter,
+} from "@/lib/rate-limit";
+import {
   createSession,
   destroySession,
   getCurrentUser,
@@ -28,6 +33,34 @@ export type AuthFormState = {
 };
 
 const initialValues = { name: "", email: "" };
+
+// In-memory, per-instance limits (see src/lib/rate-limit.ts): failed
+// logins and registration attempts are capped per IP + email.
+const AUTH_LIMIT = { limit: 5, windowMs: 15 * 60 * 1000 };
+const globalForLimiters = globalThis as typeof globalThis & {
+  taskflowLoginLimiter?: RateLimiter;
+  taskflowRegisterLimiter?: RateLimiter;
+};
+const loginLimiter =
+  globalForLimiters.taskflowLoginLimiter ?? createRateLimiter(AUTH_LIMIT);
+globalForLimiters.taskflowLoginLimiter = loginLimiter;
+const registerLimiter =
+  globalForLimiters.taskflowRegisterLimiter ?? createRateLimiter(AUTH_LIMIT);
+globalForLimiters.taskflowRegisterLimiter = registerLimiter;
+
+async function authRateKey(email: string): Promise<string> {
+  const headerStore = await headers();
+  const forwarded = headerStore.get("x-forwarded-for");
+  const ip =
+    forwarded?.split(",")[0]?.trim() ||
+    headerStore.get("x-real-ip") ||
+    "unknown";
+  return `${ip}|${normalizeEmail(email)}`;
+}
+
+function rateLimitMessage(retryAfterSeconds: number): string {
+  return `Too many attempts. Please wait ${formatRetryAfter(retryAfterSeconds)} and try again.`;
+}
 
 // Verified against when the email does not exist, so login timing does
 // not reveal whether an account is registered. Generated once per process.
@@ -53,6 +86,13 @@ export async function registerAction(
   }
 
   const normalizedEmail = normalizeEmail(email);
+
+  const rateKey = await authRateKey(email);
+  const attempt = registerLimiter.hit(rateKey);
+  if (!attempt.allowed) {
+    return { errors: {}, message: rateLimitMessage(attempt.retryAfterSeconds), values };
+  }
+
   const passwordHash = await hashPassword(password);
 
   let userId: string;
@@ -93,6 +133,16 @@ export async function loginAction(
     return { errors, values };
   }
 
+  const rateKey = await authRateKey(email);
+  const gate = loginLimiter.check(rateKey);
+  if (!gate.allowed) {
+    return {
+      errors: {},
+      message: rateLimitMessage(gate.retryAfterSeconds),
+      values,
+    };
+  }
+
   const user = await db.user.findUnique({
     where: { email: normalizeEmail(email) },
     select: { id: true, passwordHash: true },
@@ -103,6 +153,7 @@ export async function loginAction(
     user?.passwordHash ?? (await getDummyHash()),
   );
   if (!user || !passwordOk) {
+    loginLimiter.hit(rateKey);
     return {
       errors: {},
       message: "Email or password is incorrect.",
@@ -110,6 +161,7 @@ export async function loginAction(
     };
   }
 
+  loginLimiter.reset(rateKey);
   await createSession(user.id);
   redirect("/dashboard");
 }

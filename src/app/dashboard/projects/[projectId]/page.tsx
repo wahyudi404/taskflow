@@ -44,7 +44,7 @@ import {
 import { roleLabel } from "@/lib/workspaces";
 
 export const metadata: Metadata = {
-  title: "Project — TaskFlow",
+  title: "Project",
 };
 
 function formatDate(date: Date): string {
@@ -87,7 +87,7 @@ function TaskCard({
         <h3
           className={`min-w-0 text-lg font-bold break-words ${
             task.status === "DONE"
-              ? "text-zinc-500 line-through dark:text-zinc-400"
+              ? "text-zinc-600 line-through dark:text-zinc-400"
               : ""
           }`}
         >
@@ -169,7 +169,7 @@ function TaskCard({
       </div>
 
       <details className="group mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-        <summary className="cursor-pointer text-sm font-semibold text-accent hover:underline">
+        <summary className="cursor-pointer text-sm font-semibold text-accent hover:underline dark:text-blue-400">
           Edit task
         </summary>
         <div className="mt-4">
@@ -251,13 +251,13 @@ export default async function ProjectDetailPage({
     <AppShell user={user} workspaces={workspaces} active={active} section="projects">
       <Link
         href="/dashboard/projects"
-        className="text-sm font-semibold text-accent hover:underline"
+        className="text-sm font-semibold text-accent hover:underline dark:text-blue-400"
       >
         ← All projects
       </Link>
       <Link
         href={`/dashboard/board?project=${project.id}`}
-        className="ml-4 text-sm font-semibold text-accent hover:underline"
+        className="ml-4 text-sm font-semibold text-accent hover:underline dark:text-blue-400"
       >
         Open board →
       </Link>
@@ -396,7 +396,7 @@ export default async function ProjectDetailPage({
               Nothing matches the current search and filters.{" "}
               <Link
                 href={`/dashboard/projects/${project.id}`}
-                className="font-semibold text-accent hover:underline"
+                className="font-semibold text-accent hover:underline dark:text-blue-400"
               >
                 Clear them
               </Link>{" "}
@@ -448,7 +448,7 @@ export default async function ProjectDetailPage({
                   />
                   {label.name}
                 </span>
-                <span className="flex-1 text-sm text-zinc-500 dark:text-zinc-400">
+                <span className="flex-1 text-sm text-zinc-600 dark:text-zinc-400">
                   {label.taskCount} {label.taskCount === 1 ? "task" : "tasks"}
                 </span>
                 <DeleteLabelForm

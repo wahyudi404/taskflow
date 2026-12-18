@@ -15,7 +15,7 @@ import { getActiveWorkspace } from "@/lib/workspace-server";
 import { roleLabel, type WorkspaceRole } from "@/lib/workspaces";
 
 export const metadata: Metadata = {
-  title: "Projects — TaskFlow",
+  title: "Projects",
 };
 
 function ProjectCard({
@@ -36,7 +36,7 @@ function ProjectCard({
         <h3 className="min-w-0 text-lg font-bold break-words">
           <Link
             href={`/dashboard/projects/${project.id}`}
-            className="hover:text-accent hover:underline"
+            className="hover:text-accent hover:underline dark:hover:text-blue-400"
           >
             {project.name}
           </Link>

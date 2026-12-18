@@ -1,22 +1,37 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
+export const metadata: Metadata = {
+  title: { absolute: "TaskFlow — Project management for small teams" },
+  description:
+    "Workspaces with roles, projects and tasks, a drag-and-drop Kanban board, and a statistics dashboard — open source and self-hostable.",
+};
+
 const features = [
+  {
+    title: "Accounts & secure sessions",
+    body: "Register with email and password, stay signed in with a secure session, and manage your email or password from account settings.",
+  },
   {
     title: "Workspaces & roles",
     body: "Every team gets its own workspace with Owner, Admin, and Member roles. Data is strictly isolated per workspace — one team can never see another team's work.",
-  },
-  {
-    title: "Kanban board",
-    body: "Tasks move from To Do to In Progress to Done with drag-and-drop, and the order you leave them in is saved to the database.",
   },
   {
     title: "Projects & tasks",
     body: "Projects hold tasks with assignees, due dates, priorities, and labels, plus search and filters to find anything fast.",
   },
   {
+    title: "Kanban board",
+    body: "Tasks move from To Do to In Progress to Done with drag-and-drop, and the order you leave them in is saved to the database.",
+  },
+  {
     title: "Statistics dashboard",
     body: "Totals, completed work, overdue tasks, and a 14-day activity chart — all computed from your real data, never sample numbers.",
+  },
+  {
+    title: "Dark mode",
+    body: "A clean light interface with a dark mode toggle in the navigation, remembered on your device.",
   },
 ];
 
@@ -27,8 +42,8 @@ const roadmap = [
   { stage: "4", name: "Projects & tasks", detail: "Full CRUD through the API and UI", state: "Done" },
   { stage: "5", name: "Kanban", detail: "Drag-and-drop, saved order, search and filters", state: "Done" },
   { stage: "6", name: "Dashboard", detail: "Statistics and charts from real data", state: "Done" },
-  { stage: "7", name: "Polish", detail: "Screenshots, complete README, online deploy", state: "Next" },
-  { stage: "8", name: "Tests", detail: "Permission tests, task API tests, one end-to-end happy path", state: "Planned" },
+  { stage: "7", name: "Polish", detail: "Screenshots, complete README, deploy guide", state: "Done" },
+  { stage: "8", name: "Tests", detail: "Permission tests, task API tests, one end-to-end happy path", state: "Next" },
 ];
 
 const stack = ["TypeScript", "Next.js", "Tailwind CSS", "PostgreSQL", "Prisma", "Docker", "Vitest", "GitHub Actions"];
@@ -44,7 +59,7 @@ function BoardPreview() {
       <div className="grid grid-cols-3 gap-3" aria-hidden="true">
         {columns.map((column) => (
           <div key={column.name} className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800/60">
-            <p className="mb-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+            <p className="mb-3 text-xs font-semibold tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
               {column.name}
             </p>
             <div className="space-y-2">
@@ -58,8 +73,8 @@ function BoardPreview() {
           </div>
         ))}
       </div>
-      <figcaption className="mt-4 text-center text-sm text-zinc-500 dark:text-zinc-400">
-        Interface preview. Features are being built stage by stage — see the roadmap below.
+      <figcaption className="mt-4 text-center text-sm text-zinc-600 dark:text-zinc-400">
+        Interface preview — an abstract mock of the Kanban board, not real data.
       </figcaption>
     </figure>
   );
@@ -103,7 +118,7 @@ export default function Home() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
               <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              In development — dashboard stage
+              Open source · Self-hostable · MIT
             </p>
             <h1 className="mt-6 text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
               Project management for small teams, without the clutter.
@@ -126,7 +141,7 @@ export default function Home() {
         </section>
 
         <section id="features" className="scroll-mt-8 py-12">
-          <h2 className="text-3xl font-bold tracking-tight">What TaskFlow will do</h2>
+          <h2 className="text-3xl font-bold tracking-tight">What TaskFlow does</h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {features.map((feature) => (
               <article key={feature.title} className="rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
@@ -140,10 +155,8 @@ export default function Home() {
         <section id="roadmap" className="scroll-mt-8 py-12">
           <h2 className="text-3xl font-bold tracking-tight">Build roadmap</h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-400">
-            TaskFlow is built in public, one verified stage at a time. Accounts,
-            workspaces with roles, projects with tasks, the drag-and-drop
-            Kanban board, and the statistics dashboard are live; polish and
-            an online deploy come next.
+            TaskFlow is built in public, one verified stage at a time. The
+            full MVP is in place; the remaining stage hardens the test suite.
           </p>
           <ol className="mt-8 space-y-3">
             {roadmap.map((item) => (
@@ -181,7 +194,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 py-8 text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 py-8 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
         <p>TaskFlow — built by Wahyudi.</p>
         <p>MIT License</p>
       </footer>

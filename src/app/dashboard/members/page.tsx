@@ -22,7 +22,7 @@ import {
 } from "@/lib/workspaces";
 
 export const metadata: Metadata = {
-  title: "Members — TaskFlow",
+  title: "Members",
 };
 
 function initials(name: string): string {
@@ -91,12 +91,12 @@ export default async function MembersPage() {
                       <span className="block truncate font-bold">
                         {member.name}
                         {isSelf ? (
-                          <span className="ml-2 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                          <span className="ml-2 text-sm font-medium text-zinc-600 dark:text-zinc-400">
                             (you)
                           </span>
                         ) : null}
                       </span>
-                      <span className="block truncate text-sm text-zinc-500 dark:text-zinc-400">
+                      <span className="block truncate text-sm text-zinc-600 dark:text-zinc-400">
                         {member.email}
                       </span>
                     </span>

@@ -10,7 +10,7 @@ import {
 const initialState: AuthFormState = { errors: {}, values: {} };
 
 const inputClassName =
-  "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-base text-zinc-950 transition outline-none placeholder:text-zinc-400 focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-500";
+  "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-base text-zinc-950 transition outline-none placeholder:text-zinc-500 focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-600";
 
 function FieldError({ id, error }: { id: string; error?: string }) {
   if (!error) return null;
@@ -97,13 +97,13 @@ function PasswordField({
           type="button"
           onClick={() => setVisible((value) => !value)}
           aria-label={visible ? "Hide password" : "Show password"}
-          className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full px-3 py-1.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+          className="absolute top-1/2 right-2 -translate-y-1/2 inline-flex min-h-11 items-center rounded-full px-3 py-1.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
         >
           {visible ? "Hide" : "Show"}
         </button>
       </div>
       {hint && !error ? (
-        <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">{hint}</p>
+        <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">{hint}</p>
       ) : null}
       <FieldError id={errorId} error={error} />
     </div>

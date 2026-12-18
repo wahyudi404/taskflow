@@ -41,7 +41,7 @@ const priorityPillClass: Record<TaskPriority, string> = {
 };
 
 const inputClassName =
-  "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-950 transition outline-none placeholder:text-zinc-400 focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-500";
+  "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-950 transition outline-none placeholder:text-zinc-500 focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-600";
 
 function initials(name: string): string {
   return name
@@ -409,7 +409,7 @@ export function KanbanBoard({
                         <p
                           className={`font-bold break-words ${
                             task.status === "DONE"
-                              ? "text-zinc-500 line-through dark:text-zinc-400"
+                              ? "text-zinc-600 line-through dark:text-zinc-400"
                               : ""
                           }`}
                         >
@@ -470,7 +470,7 @@ export function KanbanBoard({
                             aria-label={`Move “${task.title}” to the previous column`}
                             disabled={task.status === "TODO" || movingId !== null}
                             onClick={() => moveToColumn(task, -1)}
-                            className="rounded-full border border-zinc-300 px-3 py-1 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-zinc-300 px-3 py-1 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
                           >
                             ←
                           </button>
@@ -479,7 +479,7 @@ export function KanbanBoard({
                             aria-label={`Move “${task.title}” to the next column`}
                             disabled={task.status === "DONE" || movingId !== null}
                             onClick={() => moveToColumn(task, 1)}
-                            className="rounded-full border border-zinc-300 px-3 py-1 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-zinc-300 px-3 py-1 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
                           >
                             →
                           </button>
@@ -489,7 +489,7 @@ export function KanbanBoard({
                             aria-label={`Move “${task.title}” up`}
                             disabled={index === 0 || movingId !== null}
                             onClick={() => reorder(task, -1)}
-                            className="rounded-full border border-zinc-300 px-3 py-1 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-zinc-300 px-3 py-1 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
                           >
                             ↑
                           </button>
@@ -498,7 +498,7 @@ export function KanbanBoard({
                             aria-label={`Move “${task.title}” down`}
                             disabled={index === column.length - 1 || movingId !== null}
                             onClick={() => reorder(task, 1)}
-                            className="rounded-full border border-zinc-300 px-3 py-1 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-zinc-300 px-3 py-1 text-sm font-semibold transition hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:hover:border-zinc-500"
                           >
                             ↓
                           </button>
@@ -516,7 +516,7 @@ export function KanbanBoard({
                 ) : null}
 
                 {column.length === 0 ? (
-                  <p className="rounded-2xl border border-dashed border-zinc-300 px-4 py-6 text-center text-sm text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+                  <p className="rounded-2xl border border-dashed border-zinc-300 px-4 py-6 text-center text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
                     {filtering
                       ? "No matching tasks here."
                       : total === 0
