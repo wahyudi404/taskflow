@@ -116,8 +116,6 @@ const ownerJar = new Jar();
 const memberJar = new Jar();
 const anonJar = new Jar();
 
-const landing = await request(anonJar, "/");
-check("landing renders", landing.status === 200 && landing.body.includes("TaskFlow"));
 
 // Next.js streams some redirects as a 200 page carrying a
 // NEXT_REDIRECT marker instead of an HTTP redirect status.
@@ -128,6 +126,9 @@ function isLoginRedirect(response) {
     response.body.includes("NEXT_REDIRECT;replace;/login")
   );
 }
+
+const rootPage = await request(anonJar, "/");
+check("root redirects anonymous users to login", isLoginRedirect(rootPage));
 
 const protectedPage = await request(anonJar, "/dashboard");
 check(

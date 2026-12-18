@@ -15,6 +15,7 @@ export default async function LoginPage() {
 
   return (
     <AuthShell
+      mode="login"
       title="Welcome back"
       subtitle="Log in to your TaskFlow account."
       footer={

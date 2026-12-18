@@ -15,6 +15,7 @@ export default async function RegisterPage() {
 
   return (
     <AuthShell
+      mode="register"
       title="Create your account"
       subtitle="Register once, then create your own workspace."
       footer={

@@ -104,17 +104,122 @@ export default async function DashboardPage() {
   const dashboard = active
     ? await getWorkspaceDashboard(user.id, active.id, now)
     : null;
+  const todayBucket = dashboard?.activity[dashboard.activity.length - 1];
+  const completedToday = todayBucket?.completed ?? 0;
+  const lastFourDays = dashboard?.activity.slice(-4) ?? [];
+  const maxRecent = Math.max(1, ...lastFourDays.map((b) => b.completed));
+  const completedThisWeek =
+    dashboard?.activity.slice(-7).reduce((sum, b) => sum + b.completed, 0) ?? 0;
+  const weeklyPercent = dashboard
+    ? dashboard.summary.total > 0
+      ? Math.round((completedThisWeek / dashboard.summary.total) * 100)
+      : 0
+    : 0;
+  const openTasks = dashboard
+    ? dashboard.summary.total - dashboard.summary.done
+    : 0;
+  const firstProject = dashboard?.projects[0];
+  const todayLabel = now.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
   return (
     <AppShell user={user} workspaces={workspaces} active={active} section="dashboard">
-      <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-        {active ? active.name : `Welcome, ${user.name}`}
+      <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-balance lg:mt-0">
+        Hello, {user.name}
       </h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+        {todayLabel} · Here is your team&apos;s work summary for today.
         {active
-          ? `You are ${roleLabel(active.role)} of this workspace · ${active.memberCount} ${active.memberCount === 1 ? "member" : "members"}. Statistics cover tasks in active projects.`
-          : `Signed in as ${user.email}.`}
+          ? ` You are ${roleLabel(active.role)} of ${active.name}.`
+          : ""}
       </p>
+
+      {active && dashboard ? (
+        <>
+          <form method="get" action="/dashboard/board" className="mt-6">
+            <label className="flex items-center gap-3 rounded-full bg-white px-5 py-1 shadow-sm dark:bg-zinc-900">
+              <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input
+                name="q"
+                type="search"
+                placeholder="Search tasks..."
+                aria-label="Search tasks"
+                className="min-w-0 flex-1 bg-transparent py-3.5 text-base outline-none placeholder:text-zinc-400"
+              />
+            </label>
+          </form>
+          <div className="mt-4 flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm dark:bg-zinc-900" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0" /></svg>
+            </span>
+            <Link
+              href={firstProject ? `/dashboard/projects/${firstProject.id}` : "/dashboard/projects"}
+              className="rounded-full bg-zinc-950 px-6 py-3.5 text-base font-bold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            >
+              + New Task
+            </Link>
+            <span className="ml-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent text-base font-extrabold text-white ring-4 ring-white dark:ring-zinc-900" aria-hidden="true">
+              {user.name.trim().charAt(0).toUpperCase()}
+            </span>
+          </div>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <section className={`${cardClassName} rounded-[32px] p-7`} aria-label="Completed today">
+              <h2 className="text-xl font-extrabold tracking-tight">Completed Today</h2>
+              <div className="mt-6 flex items-end gap-2.5">
+                {lastFourDays.map((bucket) => (
+                  <span
+                    key={bucket.day}
+                    title={`${bucket.day}: ${bucket.completed} completed`}
+                    className={`w-5 rounded-lg ${bucket.isToday ? "bg-accent" : "bg-zinc-200 dark:bg-zinc-700"}`}
+                    style={{ height: `${Math.max(14, Math.round((bucket.completed / maxRecent) * 56))}px` }}
+                  />
+                ))}
+                <span className="ml-2 text-6xl leading-none font-extrabold tracking-tight">
+                  {completedToday}
+                </span>
+              </div>
+              <p className="mt-5 text-zinc-600 dark:text-zinc-400">
+                {dashboard.summary.overdue > 0
+                  ? `${dashboard.summary.overdue} overdue ${dashboard.summary.overdue === 1 ? "task" : "tasks"}`
+                  : "No overdue tasks"}{" "}
+                · {openTasks} open {openTasks === 1 ? "task" : "tasks"}
+              </p>
+            </section>
+
+            <section className={`${cardClassName} rounded-[32px] p-7`} aria-label="Weekly target">
+              <h2 className="flex items-baseline justify-between text-xl font-extrabold tracking-tight">
+                Weekly Target
+                <span className="text-2xl text-accent dark:text-blue-400">{weeklyPercent}%</span>
+              </h2>
+              <p className="mt-5 text-6xl leading-none font-extrabold tracking-tight">
+                {completedThisWeek}
+                <span className="ml-2 text-2xl font-bold text-zinc-500 dark:text-zinc-400">
+                  / {dashboard.summary.total} tasks
+                </span>
+              </p>
+              <div
+                className="mt-5 h-4 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
+                role="progressbar"
+                aria-valuenow={weeklyPercent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Weekly target progress"
+              >
+                <div className="striped-progress h-full rounded-full" style={{ width: `${Math.min(100, weeklyPercent)}%` }} />
+              </div>
+              <p className="mt-4 text-zinc-600 dark:text-zinc-400">
+                Completed in the last 7 days, out of all tasks in active
+                projects.
+              </p>
+            </section>
+          </div>
+        </>
+      ) : null}
 
       {!active || !dashboard ? (
         <>
@@ -178,7 +283,7 @@ export default async function DashboardPage() {
           </section>
 
           <div className="mt-5 grid gap-5 lg:grid-cols-3">
-            <section className={`${cardClassName} lg:col-span-2`} aria-label="Activity">
+            <section id="activity" className={`${cardClassName} scroll-mt-6 lg:col-span-2`} aria-label="Activity">
               <h2 className="text-xl font-bold tracking-tight">
                 Activity, last 14 days
               </h2>

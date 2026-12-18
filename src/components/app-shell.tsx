@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { logoutAction } from "@/lib/auth-actions";
 import type { CurrentUser } from "@/lib/session";
@@ -19,6 +20,27 @@ const sections: { key: AppSection; label: string; href: string }[] = [
 
 const upcoming: string[] = [];
 
+const icons: Record<AppSection, React.ReactNode> = {
+  dashboard: (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>
+  ),
+  projects: (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+  ),
+  board: (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="m8 12 2.5 2.5L16 9" /></svg>
+  ),
+  members: (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="9" cy="8" r="3.5" /><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" /><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 14.8c1.6.8 2.5 2.4 2.5 5.2" /></svg>
+  ),
+  settings: (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg>
+  ),
+};
+const analyticsIcon = (
+  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" /></svg>
+);
+
 function initials(name: string): string {
   return name
     .split(/\s+/)
@@ -26,17 +48,6 @@ function initials(name: string): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
-}
-
-function Logo() {
-  return (
-    <Link href="/" className="flex items-center gap-2.5 px-2" aria-label="TaskFlow home">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-950 text-sm font-bold text-white dark:bg-white dark:text-zinc-950">
-        T
-      </span>
-      <span className="text-lg font-bold tracking-tight">TaskFlow</span>
-    </Link>
-  );
 }
 
 function WorkspaceSwitcher({
@@ -104,16 +115,18 @@ export function AppShell({
               <span
                 key={item.key}
                 aria-current="page"
-                className="block rounded-full bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white dark:bg-white dark:text-zinc-950"
+                className="flex items-center gap-3 rounded-full bg-zinc-950 px-4 py-2.5 text-sm font-bold text-white dark:bg-white dark:text-zinc-950"
               >
+                {icons[item.key]}
                 {item.label}
               </span>
             ) : (
               <Link
                 key={item.key}
                 href={item.href}
-                className="block rounded-full px-4 py-2.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                className="flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
               >
+                {icons[item.key]}
                 {item.label}
               </Link>
             ),
@@ -124,7 +137,7 @@ export function AppShell({
               className="flex items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium text-zinc-400 dark:text-zinc-400"
             >
               {item}
-              <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+              <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
                 Soon
               </span>
             </span>
@@ -161,54 +174,95 @@ export function AppShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="py-6 lg:hidden">
-          <div className="flex items-center justify-between">
+        <header className="pt-5 lg:hidden">
+          <div className="flex items-center gap-2">
             <Logo />
-            <div className="flex items-center gap-2">
+            <div className="ml-auto flex items-center gap-2">
               <ThemeToggle />
               <form action={logoutAction}>
                 <button
                   type="submit"
-                  className="rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                  aria-label="Log out"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-sm transition hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800"
                 >
-                  Log out
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9" /></svg>
                 </button>
               </form>
             </div>
           </div>
-          <WorkspaceSwitcher workspaces={workspaces} active={active} />
-          <nav className="mt-4 flex flex-wrap gap-2" aria-label="Dashboard">
-            {sections.map((item) =>
-              item.key === section ? (
-                <span
-                  key={item.key}
-                  aria-current="page"
-                  className="rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-white dark:bg-white dark:text-zinc-950"
-                >
-                  {item.label}
-                </span>
-              ) : (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium dark:border-zinc-700 dark:bg-zinc-900"
-                >
-                  {item.label}
-                </Link>
-              ),
-            )}
-            {upcoming.map((item) => (
-              <span
-                key={item}
-                className="rounded-full px-4 py-2 text-sm font-medium text-zinc-400 dark:text-zinc-400"
+          {active ? (
+            <form action={switchWorkspaceAction} className="mt-4 flex items-center gap-2">
+              <select
+                aria-label="Active workspace"
+                name="workspaceId"
+                defaultValue={active.id}
+                className="min-w-0 flex-1 rounded-full border-0 bg-white px-5 py-3 text-base font-medium shadow-sm dark:bg-zinc-900"
               >
-                {item} · Soon
-              </span>
-            ))}
-          </nav>
+                {workspaces.map((workspace) => (
+                  <option key={workspace.id} value={workspace.id}>
+                    {workspace.name}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="submit"
+                className="shrink-0 rounded-full bg-zinc-950 px-4 py-3 text-sm font-bold text-white dark:bg-white dark:text-zinc-950"
+              >
+                Switch
+              </button>
+              <Link
+                href="/dashboard/settings"
+                aria-label="Workspace settings"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-xl shadow-sm dark:bg-zinc-900"
+              >
+                +
+              </Link>
+            </form>
+          ) : null}
         </header>
 
-        <main className="flex-1 pb-12 lg:py-4">{children}</main>
+        <main className="flex-1 pb-28 lg:py-4 lg:pb-12">{children}</main>
+        <nav
+          aria-label="Dashboard"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden dark:border-zinc-800 dark:bg-zinc-900/95"
+        >
+          <div className="mx-auto grid max-w-xl grid-cols-6">
+            {sections.slice(0, 4).map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                aria-current={item.key === section ? "page" : undefined}
+                className={
+                  item.key === section
+                    ? "flex flex-col items-center gap-0.5 rounded-[20px] bg-zinc-950 px-1 py-2 text-[10px] font-bold whitespace-nowrap text-white dark:bg-white dark:text-zinc-950"
+                    : "flex flex-col items-center gap-0.5 rounded-[20px] px-1 py-2 text-[10px] font-semibold whitespace-nowrap text-zinc-500 dark:text-zinc-400"
+                }
+              >
+                {icons[item.key]}
+                {item.key === "board" ? "Tasks" : item.label}
+              </Link>
+            ))}
+            <Link
+              href="/dashboard#activity"
+              className="flex flex-col items-center gap-0.5 rounded-[20px] px-1 py-2 text-[10px] font-semibold whitespace-nowrap text-zinc-500 dark:text-zinc-400"
+            >
+              {analyticsIcon}
+              Analytics
+            </Link>
+            <Link
+              href="/dashboard/settings"
+              aria-current={section === "settings" ? "page" : undefined}
+              className={
+                section === "settings"
+                  ? "flex flex-col items-center gap-0.5 rounded-[20px] bg-zinc-950 px-1 py-2 text-[10px] font-bold whitespace-nowrap text-white dark:bg-white dark:text-zinc-950"
+                  : "flex flex-col items-center gap-0.5 rounded-[20px] px-1 py-2 text-[10px] font-semibold whitespace-nowrap text-zinc-500 dark:text-zinc-400"
+              }
+            >
+              {icons.settings}
+              Settings
+            </Link>
+          </div>
+        </nav>
       </div>
     </div>
   );

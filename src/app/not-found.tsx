@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export const metadata: Metadata = {
@@ -11,12 +12,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 sm:px-8">
       <header className="flex items-center justify-between py-6">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="TaskFlow home">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-950 text-sm font-bold text-white dark:bg-white dark:text-zinc-950">
-            T
-          </span>
-          <span className="text-lg font-bold tracking-tight">TaskFlow</span>
-        </Link>
+        <Logo />
         <ThemeToggle />
       </header>
       <main className="flex flex-1 items-center justify-center py-16">
