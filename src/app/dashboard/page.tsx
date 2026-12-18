@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AppShell, EmptyWorkspaceCard } from "@/components/app-shell";
 import { CreateWorkspaceForm } from "@/components/workspace-forms";
+import { listProjects } from "@/lib/project-server";
 import { getCurrentUser } from "@/lib/session";
 import { getActiveWorkspace } from "@/lib/workspace-server";
 import { roleLabel } from "@/lib/workspaces";
@@ -16,6 +17,12 @@ export default async function DashboardPage() {
   if (!user) redirect("/login");
 
   const { workspaces, active } = await getActiveWorkspace(user.id);
+  const projects = active
+    ? ((await listProjects(user.id, active.id)) ?? [])
+    : [];
+  const activeProjectCount = projects.filter(
+    (project) => project.status === "ACTIVE",
+  ).length;
 
   return (
     <AppShell user={user} workspaces={workspaces} active={active} section="dashboard">
@@ -75,14 +82,22 @@ export default async function DashboardPage() {
 
           <section className="mt-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm sm:p-9 dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="text-2xl font-bold tracking-tight">
-              Projects come next
+              {activeProjectCount === 0
+                ? "Start your first project"
+                : `${activeProjectCount} active ${activeProjectCount === 1 ? "project" : "projects"}`}
             </h2>
             <p className="mt-2.5 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Your workspace and roles are ready. Projects and tasks are the
-              next build stage, followed by the Kanban board. Nothing here
-              is sample data — this space fills with your real work as
-              those stages land.
+              Projects hold your team&apos;s tasks, with assignees, due
+              dates, priorities, and labels. The Kanban board is the next
+              build stage. Nothing here is sample data — this space fills
+              with your real work.
             </p>
+            <Link
+              href="/dashboard/projects"
+              className="mt-5 inline-block rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            >
+              Go to projects
+            </Link>
           </section>
 
           <section className="mt-5 max-w-xl rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">

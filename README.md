@@ -4,12 +4,14 @@ Project management for small teams: workspaces with Owner/Admin/Member
 roles, projects, and a drag-and-drop Kanban board (To Do → In Progress →
 Done).
 
-> **Status: in development.** The foundation, auth, and workspaces stages
-> are in place — app shell, database schema, Docker setup, tests, CI,
-> accounts with register, log in, and log out, and workspaces with
-> Owner/Admin/Member roles, invitations by email, and server-side
-> permission checks. Projects, tasks, and the board itself are being
-> built stage by stage; see the roadmap below.
+> **Status: in development.** The foundation, auth, workspaces, and
+> projects & tasks stages are in place — app shell, database schema,
+> Docker setup, tests, CI, accounts with register, log in, and log out,
+> workspaces with Owner/Admin/Member roles and invitations by email,
+> and projects with tasks, assignees, due dates, priorities, labels,
+> search, and filters, all checked against workspace membership on the
+> server. The Kanban board itself is being built next; see the roadmap
+> below.
 
 ## Features (planned MVP)
 
@@ -25,8 +27,12 @@ Done).
   every query and action is checked against the signed-in user's
   membership on the server. Account settings include changing your
   email or password after confirming your current password.
-- Projects inside a workspace: create, edit, archive.
-- Tasks with assignees, due dates, priorities, and labels.
+- Projects inside a workspace: create, edit, archive, restore, and
+  delete (available now). Every member can create and edit; deleting a
+  project is reserved for the Owner and Admins.
+- Tasks with assignees, due dates, priorities, and labels (available
+  now), including workspace labels, completion timestamps, and
+  search/filter by title, status, priority, and assignee.
 - Kanban board with drag-and-drop; card order is saved to the database.
 - Statistics dashboard: totals, completed work, overdue tasks, and a
   14-day activity chart, all computed from real data.
@@ -122,7 +128,7 @@ taskflow/
 2. **Auth** — register, log in, log out, protected pages. ✅
 3. **Workspaces & roles** — create workspaces, invite members, permission
    checks. ✅
-4. **Projects & tasks** — full CRUD through the API and UI.
+4. **Projects & tasks** — full CRUD through the API and UI. ✅
 5. **Kanban** — drag-and-drop, saved order, search and filters.
 6. **Dashboard** — statistics and charts from real data.
 7. **Polish** — screenshots, complete README, online deploy.

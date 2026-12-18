@@ -7,15 +7,16 @@ import { switchWorkspaceAction } from "@/lib/workspace-actions";
 import type { WorkspaceSummary } from "@/lib/workspace-server";
 import { roleLabel } from "@/lib/workspaces";
 
-export type AppSection = "dashboard" | "members" | "settings";
+export type AppSection = "dashboard" | "projects" | "members" | "settings";
 
 const sections: { key: AppSection; label: string; href: string }[] = [
   { key: "dashboard", label: "Dashboard", href: "/dashboard" },
+  { key: "projects", label: "Projects", href: "/dashboard/projects" },
   { key: "members", label: "Members", href: "/dashboard/members" },
   { key: "settings", label: "Settings", href: "/dashboard/settings" },
 ];
 
-const upcoming = ["Projects", "Board"];
+const upcoming = ["Board"];
 
 function initials(name: string): string {
   return name
