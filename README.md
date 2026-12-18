@@ -6,53 +6,21 @@ In Progress → Done), and a statistics dashboard computed from real data.
 
 ![TaskFlow landing page](docs/screenshots/landing.png)
 
-> **Status: MVP complete.** All eight roadmap stages — foundation,
-> auth, workspaces, projects & tasks, Kanban, dashboard, polish, and
-> tests — are in place. TaskFlow is self-hostable: run it with Docker
-> Compose, or deploy it to a Node.js host with a PostgreSQL database
-> (see [Deploy](#deploy)).
-
 ## Features
 
-- **Accounts & secure sessions** — register and log in with email +
-  password. Passwords are hashed with scrypt; session cookies are
-  httpOnly and the database stores only a hash of each session token.
-  Register your own account to get started; you become the Owner of
-  your workspace. Account settings include changing your email or
-  password after confirming your current password.
-- **Workspaces & roles** — every team gets its own workspace.
-  Owners and Admins invite registered accounts by email; only the
-  Owner changes roles or deletes the workspace. Every query and
-  action is checked against the signed-in user's membership on the
-  server.
-- **Projects** — create, edit, archive, restore, and delete projects
-  inside a workspace. Every member can create and edit; deleting a
-  project is reserved for the Owner and Admins.
-- **Tasks** — assignees, due dates, priorities, and workspace labels,
-  with completion timestamps and search/filter by title, status,
-  priority, assignee, and label.
-- **Kanban board** — drag-and-drop between To Do, In Progress, and
-  Done; card order is saved to the database as fractional positions,
-  moving a card into Done stamps its completion time, and touch
-  screens get move/reorder buttons on every card.
-- **Statistics dashboard** — totals, completed work, in-progress and
-  overdue tasks, completion percentage, upcoming deadlines, tasks
-  assigned to you, per-project progress, recent activity, and a
-  14-day completed/created activity chart (UTC days), all computed
-  from real data in active projects.
-- **Dark mode** — a clean light interface with a dark mode toggle in
-  the navigation, remembered on your device.
-- **Auth rate limiting** — failed logins and registration attempts
-  are capped per IP + email (5 attempts per 15 minutes). The limiter
-  is in-memory, so on a multi-instance deployment the limit applies
-  per instance; put a shared store or your platform's rate limiting
-  in front for stricter guarantees.
-
-Data is strictly isolated per workspace: every query is scoped by the
-signed-in user's membership, so one team can never see another team's
-work — including by guessing IDs in the URL. Accounts and workspaces
-are separate: deleting a workspace removes its projects and tasks,
-never the user accounts or their membership in other workspaces.
+- **Workspaces & roles** — each team gets its own workspace with
+  Owner, Admin, and Member roles, and data stays isolated between
+  workspaces.
+- **Projects & tasks** — organize work into projects, assign tasks
+  with due dates, priorities, and labels, and find anything with
+  search and filters.
+- **Kanban board** — drag tasks from To Do to In Progress to Done,
+  with the card order saved.
+- **Statistics dashboard** — progress, overdue work, upcoming
+  deadlines, and a 14-day activity chart from your real data.
+- **Accounts & security** — email and password sign-in with secure
+  sessions and rate-limited auth attempts.
+- **Dark mode** — light and dark themes, remembered on your device.
 
 ## Screenshots
 
@@ -188,21 +156,6 @@ taskflow/
 └── .github/workflows/  # CI: lint, typecheck, test, build
 ```
 
-## Roadmap
-
-1. **Foundation** — repo, Next.js + TypeScript + Tailwind, Prisma schema,
-   Docker, CI. ✅
-2. **Auth** — register, log in, log out, protected pages. ✅
-3. **Workspaces & roles** — create workspaces, invite members, permission
-   checks. ✅
-4. **Projects & tasks** — full CRUD through the API and UI. ✅
-5. **Kanban** — drag-and-drop, saved order, search and filters. ✅
-6. **Dashboard** — statistics and charts from real data. ✅
-7. **Polish** — screenshots, complete README, deploy guide,
-   accessibility, auth rate limiting. ✅
-8. **Tests** — cross-workspace permission tests, task API tests, one
-   end-to-end happy path. ✅
-
 ## Testing
 
 ```bash
@@ -210,24 +163,9 @@ npm test          # unit + permission integration tests (Vitest)
 npm run test:e2e  # end-to-end happy path against a running instance
 ```
 
-`npm test` is hermetic — no database or network needed — and runs in
-CI on every push. It covers password hashing and session tokens,
-input validation, workspace role rules, project/task/label rules,
-Kanban positions and filters, dashboard aggregation, auth rate
-limiting, and the server-side permission gates: membership, project,
-board-move, dashboard, and session lookups run against an in-memory
-fake of the Prisma client, so a guessed ID from another workspace is
-proven to resolve to nothing and a non-member's board move writes
-nothing.
-
-`npm run test:e2e` drives the real HTTP surface of a running app
-backed by a throwaway PostgreSQL database: register two accounts,
-create a workspace, invite the second account, create a project and
-a task, move the card to Done through the board API, verify the
-dashboard numbers, and log out. It uses unique emails per run, so it
-can be re-run safely. It is not part of the main CI suite because it
-needs PostgreSQL and a built app; run it manually against a test
-database (see the header of `scripts/e2e.mjs`).
+`npm test` needs no database or network and runs in CI on every
+push. The end-to-end script drives a running app backed by a
+throwaway PostgreSQL database; see the header of `scripts/e2e.mjs`.
 
 ## License
 
