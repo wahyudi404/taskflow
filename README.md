@@ -4,7 +4,7 @@ Project management for small teams: workspaces with Owner/Admin/Member
 roles, projects and tasks, a drag-and-drop Kanban board (To Do →
 In Progress → Done), and a statistics dashboard computed from real data.
 
-![TaskFlow sign-in screen](docs/screenshots/landing.png)
+![TaskFlow landing page](docs/screenshots/landing.png)
 
 ## Features
 

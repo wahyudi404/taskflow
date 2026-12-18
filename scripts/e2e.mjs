@@ -128,7 +128,12 @@ function isLoginRedirect(response) {
 }
 
 const rootPage = await request(anonJar, "/");
-check("root redirects anonymous users to login", isLoginRedirect(rootPage));
+check("root shows the landing page to anonymous users",
+  rootPage.status === 200 &&
+    rootPage.body.includes("Project management for small teams, without the clutter.") &&
+    rootPage.body.includes("Features") &&
+    rootPage.body.includes("Built with") &&
+    !rootPage.body.includes("Roadmap"));
 
 const protectedPage = await request(anonJar, "/dashboard");
 check(
