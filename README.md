@@ -18,9 +18,6 @@ In Progress → Done), and a statistics dashboard computed from real data.
   with the card order saved.
 - **Statistics dashboard** — progress, overdue work, upcoming
   deadlines, and a 14-day activity chart from your real data.
-- **Notifications** — a bell with the workspace's real activity
-  (projects, tasks, card moves, members joining) and an unread dot
-  that clears once you have seen it.
 - **Accounts & security** — email and password sign-in with secure
   sessions and rate-limited auth attempts.
 - **Dark mode** — light and dark themes, remembered on your device.
