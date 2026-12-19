@@ -1,6 +1,6 @@
 # TaskFlow
 
-Project management for small teams: workspaces with Owner/Admin/Member
+Project management for teams: workspaces with Owner/Admin/Member
 roles, projects and tasks, a drag-and-drop Kanban board (To Do →
 In Progress → Done), and a statistics dashboard computed from real data.
 
