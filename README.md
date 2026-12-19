@@ -49,7 +49,7 @@ In Progress → Done), and a statistics dashboard computed from real data.
 ### With Docker (recommended)
 
 ```bash
-git clone https://github.com/wxyz47/taskflow.git
+git clone https://github.com/wahyudi404/taskflow.git
 cd taskflow
 docker compose up --build
 ```
@@ -62,7 +62,7 @@ Open <http://localhost:3000>.
 You need Node.js 20+ and a PostgreSQL database.
 
 ```bash
-git clone https://github.com/wxyz47/taskflow.git
+git clone https://github.com/wahyudi404/taskflow.git
 cd taskflow
 cp .env.example .env   # adjust DATABASE_URL if needed
 npm install
