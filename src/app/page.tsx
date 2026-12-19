@@ -84,7 +84,7 @@ export default async function Home() {
             </Link>
           )}
           <a
-            href="https://github.com/wxyz47/taskflow"
+            href="https://github.com/wahyudi404/taskflow"
             className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             GitHub
