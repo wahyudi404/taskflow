@@ -24,16 +24,40 @@ In Progress → Done), and a statistics dashboard computed from real data.
 
 ## Screenshots
 
-| Sign in | Dashboard |
-| --- | --- |
-| ![TaskFlow sign-in screen](docs/screenshots/login.png) | ![TaskFlow dashboard with statistics and activity chart](docs/screenshots/dashboard.png) |
-| **Projects** | **Tasks** |
-| ![TaskFlow project list](docs/screenshots/projects.png) | ![TaskFlow project detail with task form](docs/screenshots/task.png) |
-| **Kanban board** | **Members & roles** |
-| ![TaskFlow Kanban board with three columns](docs/screenshots/board.png) | ![TaskFlow members and roles](docs/screenshots/members.png) |
-| **Settings** | **Dark mode** |
-| ![TaskFlow workspace and account settings](docs/screenshots/settings.png) | ![TaskFlow dashboard in dark mode](docs/screenshots/dark.png) |
-
+<table>
+  <tr>
+    <th width="50%">Sign in</th>
+    <th width="50%">Dashboard</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/login.png" alt="TaskFlow sign-in screen" width="100%"></td>
+    <td><img src="docs/screenshots/dashboard.png" alt="TaskFlow dashboard with statistics and activity chart" width="100%"></td>
+  </tr>
+  <tr>
+    <th width="50%">Projects</th>
+    <th width="50%">Tasks</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/projects.png" alt="TaskFlow project list" width="100%"></td>
+    <td><img src="docs/screenshots/task.png" alt="TaskFlow project detail with task form" width="100%"></td>
+  </tr>
+  <tr>
+    <th width="50%">Kanban board</th>
+    <th width="50%">Members &amp; roles</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/board.png" alt="TaskFlow Kanban board with three columns" width="100%"></td>
+    <td><img src="docs/screenshots/members.png" alt="TaskFlow members and roles" width="100%"></td>
+  </tr>
+  <tr>
+    <th width="50%">Settings</th>
+    <th width="50%">Dark mode</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/settings.png" alt="TaskFlow workspace and account settings" width="100%"></td>
+    <td><img src="docs/screenshots/dark.png" alt="TaskFlow dashboard in dark mode" width="100%"></td>
+  </tr>
+</table>
 
 ## Tech stack
 
