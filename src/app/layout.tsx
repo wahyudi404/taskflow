@@ -3,14 +3,14 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const description =
-  "TaskFlow is a project management app for small teams: workspaces with Owner/Admin/Member roles, projects and tasks, a drag-and-drop Kanban board, and a statistics dashboard.";
+  "TaskFlow is a project management app for teams: workspaces with Owner/Admin/Member roles, projects and tasks, a drag-and-drop Kanban board, and a statistics dashboard.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   ),
   title: {
-    default: "TaskFlow — Project management for small teams",
+    default: "TaskFlow — Project management for teams",
     template: "%s · TaskFlow",
   },
   description,
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "TaskFlow",
-    title: "TaskFlow — Project management for small teams",
+    title: "TaskFlow — Project management for teams",
     description,
     url: "/",
   },
   twitter: {
     card: "summary",
-    title: "TaskFlow — Project management for small teams",
+    title: "TaskFlow — Project management for teams",
     description,
   },
   robots: { index: true, follow: true },

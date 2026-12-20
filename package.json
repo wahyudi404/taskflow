@@ -2,7 +2,7 @@
   "name": "taskflow",
   "version": "0.1.0",
   "private": true,
-  "description": "TaskFlow \u2014 project management for small teams: workspaces, roles, and a Kanban board.",
+  "description": "TaskFlow \u2014 project management for teams: workspaces, roles, and a Kanban board.",
   "license": "MIT",
   "engines": {
     "node": ">=20"

@@ -71,21 +71,21 @@ export default async function Home() {
           {user ? (
             <Link
               href="/dashboard"
-              className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+              className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
             >
               Open dashboard
             </Link>
           ) : (
             <Link
               href="/login"
-              className="rounded-full px-4 py-2 text-sm font-semibold text-zinc-600 transition hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+              className="hidden rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap text-zinc-600 transition hover:text-zinc-950 sm:inline-block dark:text-zinc-300 dark:hover:text-white"
             >
               Log in
             </Link>
           )}
           <a
             href="https://github.com/wahyudi404/taskflow"
-            className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             GitHub
           </a>
@@ -99,11 +99,11 @@ export default async function Home() {
             Open source · Self-hostable · MIT
           </p>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
-            Project management for small teams, without the clutter.
+            Project management for teams, without the clutter.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-zinc-600 sm:text-lg dark:text-zinc-300">
             Workspaces with clear roles, projects and tasks, a drag-and-drop
-            Kanban board, and a statistics dashboard — everything a small team
+            Kanban board, and a statistics dashboard — everything a team
             needs, nothing it does not.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
